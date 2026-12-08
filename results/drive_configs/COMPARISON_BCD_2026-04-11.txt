@@ -1,0 +1,125 @@
+PIC SIMULATION COMPARISON — Configs B, C, D
+=============================================
+Date: 2026-04-11
+All data pulled from Hetzner 5.78.189.153
+Config B: completed 2026-04-10
+Config C: completed 2026-04-11 03:24
+Config D: completed 2026-04-11 05:59
+Config A: CRASHED (HDF5 file lock, needs rerun)
+
+==========================================================================
+EXPERIMENTAL DESIGN
+==========================================================================
+
+All configs share identical physical setup:
+  - Torus: 401×101 cell 2D grid (circumferential × radial)
+  - Cell spacing: 0.50 mm (0.05 skin depths)
+  - Tube diameter: 60 cells
+  - Deuterium plasma: 849.7× reference density
+  - Magnetic field: 0.2092 T (1.227 normalized)
+  - ECR frequency: 5.856 GHz
+  - Simulation: 357,275 steps → 400 ns (2.2 bounce periods)
+  - 133,696 deuterium particles + 133,696 electrons + 2,528 UV electrons
+
+Variable: drive mode (2×2 factorial design)
+
+| Config | Diamond Filter | f|t Pulsing | Antenna Mode | Status |
+|--------|---------------|-------------|--------------|--------|
+| A      | NO            | NO          | Multi-mode   | CRASHED |
+| B      | YES           | NO          | Pure ECR     | COMPLETE |
+| C      | NO            | YES         | Multi-mode + pulse envelope | COMPLETE |
+| D      | YES           | YES         | Pure ECR + pulse envelope | COMPLETE |
+
+Diamond filtering: wall coherence = 0.942 (single-mode ECR extraction)
+f|t pulsing: 14.5 ns pulse width, 8% duty cycle, 3.545× amplitude (energy-normalized)
+
+==========================================================================
+FINAL STATE COMPARISON (t = 11,997 normalized = 400 ns)
+==========================================================================
+
+                           Config B        Config C        Config D
+                         Diamond+Cont    NoDiam+Pulse   Diamond+Pulse
+------------------------------------------------------------------------
+EM Field Energy (norm)         93.2            90.7            86.5
+Deuterium KE (norm)           893.7           893.8           897.7
+Electron KE (norm)            673.0           673.7           672.0
+UV Electron KE (norm)          11.4            11.0            10.8
+He-3 produced                34,530          34,318          34,304
+Neutrons produced            34,530          34,318          34,304
+
+==========================================================================
+FUSION PRODUCTION
+==========================================================================
+
+Config B (diamond, continuous):  34,530 He-3  (reference)
+Config C (no diamond, pulsed):   34,318 He-3  (-0.61% vs B)
+Config D (diamond + pulsed):     34,304 He-3  (-0.65% vs B)
+
+Difference between C and D: 14 particles (0.04%)
+All three produce ~34,300-34,500 He-3 in 400 ns.
+
+==========================================================================
+EM ABSORPTION (lower residual = more absorbed)
+==========================================================================
+
+Config B: 93.2 (reference)
+Config C: 90.7 (-2.6% residual → more absorbed)
+Config D: 86.5 (-7.2% residual → MOST absorbed)
+
+Config D absorbs the most EM energy into the plasma.
+Diamond + pulsing combined achieves highest coupling efficiency.
+
+==========================================================================
+OBSERVATIONS (identification only, no interpretation)
+==========================================================================
+
+1. Final-state fusion yields are nearly identical across all three configs.
+   The drive mode affects COUPLING EFFICIENCY but not final fusion count
+   over 400 ns.
+
+2. Config D (diamond + pulsed) achieves the lowest residual EM energy,
+   meaning more of the input energy was absorbed by the plasma.
+   7.2% more absorption than Config B.
+
+3. Deuterium and electron kinetic energies are within 0.5% of each other
+   across all three configs. The plasma reaches the same equilibrium
+   regardless of drive mode.
+
+4. The early-time dynamics (t < 2000 normalized) likely differ
+   significantly between configs. A time-resolved analysis of the
+   scalars data would reveal different heating trajectories.
+
+5. Config A (multi-mode, no pulsing, no diamond) is MISSING.
+   This is the baseline. It would complete the 2×2 factorial design.
+   Must be rerun.
+
+==========================================================================
+DATA LOCATIONS
+==========================================================================
+
+Config A: /hpc_results/smilei_2d/config_A/ (crashed, minimal data)
+Config B: /hpc_results/smilei_2d/config_B/ (75 MB, fully analyzed)
+          /project_prometheus/plasma_phasing/pic_results/config_B/ (with README)
+Config C: /hpc_results/smilei_2d/config_C/ (75 MB, raw)
+Config D: /hpc_results/smilei_2d/config_D/ (75 MB, raw)
+
+C5 toroid: /hpc_results/smilei_c5/ (177 MB, 2D axisymmetric, earlier design)
+
+All configs have identical diagnostic outputs:
+  Fields0.h5, ParticleBinning0/1.h5, Probes0.h5,
+  TrackParticlesDisordered_deuterium.h5, BinaryProcesses0.h5,
+  scalars.txt, profil.txt, 8 checkpoint files
+
+==========================================================================
+NEXT STEPS
+==========================================================================
+
+1. Rerun Config A (fix HDF5 locking issue, complete baseline)
+2. Time-resolved analysis: plot He-3 production rate vs time for B/C/D
+   to see if the RATE differs even though the final count is similar
+3. Phase-space analysis: TrackParticlesDisordered_deuterium.h5 has
+   individual ion trajectories — compare energy distributions
+4. Field structure: Compare Fields0.h5 between configs to see if
+   the EM field pattern inside the torus differs
+5. BinaryProcesses0.h5: fusion event locations — do they concentrate
+   differently in the three configs?

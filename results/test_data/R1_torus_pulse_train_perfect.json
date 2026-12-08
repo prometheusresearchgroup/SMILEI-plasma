@@ -1,0 +1,119 @@
+{
+  "config": "R1",
+  "source_type": "pulse_train",
+  "material": "perfect",
+  "group": "Reference",
+  "n_probes": 13,
+  "n_interior": 2358,
+  "n_wall": 2560,
+  "grid_N": 24,
+  "steps": 200,
+  "dx_mm": 8.3333,
+  "f0_GHz": 0.75,
+  "pulse_spacing_steps": 67,
+  "max_tip_rms": 5.546502577958108,
+  "mean_non_tip_rms": 0.4272732429768483,
+  "concentration_ratio": 12.9812,
+  "max_rms": 5.546502577958108,
+  "mean_rms": 0.4272732429768483,
+  "resonance_spectrum": [
+    {
+      "frequency": 2755535375.6778,
+      "amplitude": 0.00025309
+    },
+    {
+      "frequency": 2361887464.8667,
+      "amplitude": 0.00013762
+    },
+    {
+      "frequency": 1180943732.4333,
+      "amplitude": 0.00013191
+    },
+    {
+      "frequency": 1968239554.0555,
+      "amplitude": 0.00010575
+    }
+  ],
+  "mode_count": 4,
+  "peak_Q_factors": [
+    2.0,
+    3.0,
+    5.0,
+    3.0,
+    3.0,
+    3.5,
+    3.0,
+    6.0,
+    3.5,
+    2.33
+  ],
+  "Q_max": 6.0,
+  "phase_coherence": 0.039795,
+  "initial_energy": 3.026837946951133e-10,
+  "max_energy": 8.103377968637915e-10,
+  "final_energy": 6.733512636358796e-10,
+  "energy_accumulation_ratio": 2.6772,
+  "energy_checkpoints": [
+    {
+      "step": 0,
+      "energy": 0.0
+    },
+    {
+      "step": 20,
+      "energy": 4.388429897250745e-11
+    },
+    {
+      "step": 40,
+      "energy": 4.0943146095706595e-10
+    },
+    {
+      "step": 60,
+      "energy": 9.561289260329175e-11
+    },
+    {
+      "step": 80,
+      "energy": 4.2547665694489534e-13
+    },
+    {
+      "step": 100,
+      "energy": 7.554613185023484e-11
+    },
+    {
+      "step": 120,
+      "energy": 7.844915272947617e-10
+    },
+    {
+      "step": 140,
+      "energy": 5.980743678080103e-10
+    },
+    {
+      "step": 160,
+      "energy": 1.3586333447168641e-10
+    },
+    {
+      "step": 180,
+      "energy": 2.6016303000808705e-10
+    },
+    {
+      "step": 190,
+      "energy": 6.733512636358796e-10
+    }
+  ],
+  "merit_figure": 3.0995,
+  "elapsed_s": 0.1,
+  "per_probe_rms": {
+    "ring_00": 0.00179279,
+    "ring_01": 0.00149421,
+    "ring_02": 0.0,
+    "ring_03": 0.0,
+    "ring_04": 0.0,
+    "ring_05": 0.00105758,
+    "ring_06": 0.00110448,
+    "ring_07": 0.00133717,
+    "ring_08": 0.0,
+    "ring_09": 0.0,
+    "ring_10": 0.0,
+    "ring_11": 0.00126336,
+    "center": 5.54650258
+  }
+}

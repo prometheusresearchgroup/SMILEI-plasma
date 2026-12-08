@@ -1,0 +1,206 @@
+================================================================================
+Plasma Phasing — Bibliography
+================================================================================
+
+Date built: 2026-05-23
+Scope:      Cold plasma + ECR cavity + Hex prism + cascade-capture work +
+            plasma-biology cross-pollination.
+Companion:  Cipher/v13/THREAD_PLASMA_EVOLUTION.txt (full evolution history);
+            Theory/bibliography.txt §III.G (forgotten plasma findings).
+
+--------------------------------------------------------------------------------
+HOW TO USE
+--------------------------------------------------------------------------------
+
+Direct citation line for plasma_phasing project work. Entries point to source
+material with role in plasma framework. For cipher-side anchors (K=8 plasma
+framework, plasma gating in compute), see Cipher/BIBLIOGRAPHY.txt §III.E
+(K-cone overlay) + Cipher/v13/findings/F_series/71+72 (K=8 plasma findings).
+
+================================================================================
+I. EXTERNAL ANCHORS — LOAD-BEARING FOR PLASMA WORK
+================================================================================
+
+--------------------------------------------------------------------------------
+I.A — Plasma physics canonical
+--------------------------------------------------------------------------------
+
+[anchor:stix-textbook]
+  Stix, T.H. (1992) Waves in Plasmas (American Institute of Physics).
+  Role: Canonical plasma mode count = 12 (used to FALSIFY K=8-as-native-basis
+        strong form). Reference for Stix CMA diagram + cold-plasma modes.
+  Cited in: Cipher/v13/findings/F_series/71_plasma_k8_local_library_search.txt
+            + 72_plasma_k8_external_literature.txt
+
+[anchor:keppens-2019]
+  Keppens, R. (2019) Modern plasma mode classification — rigorous count =
+  5 pairs / 10 branches.
+  Role: Modern refinement of Stix count; further constrains plasma-basis
+        claims.
+  Cited in: F_series/72 K=8 plasma external literature.
+
+[anchor:drude-fdtd-ade]
+  Drude FDTD with Auxiliary Differential Equation (ADE) formulation
+  (standard CEM textbook treatment).
+  Role: Plasma sandwich as switchable coupling wall; tunable ω_p 0.5–10 GHz
+        for runtime cluster gating.
+  Cited in: Test Scripts/cipher_v13/F_T_tests/main/
+            test_jj_wall_plasma_description.txt
+
+[anchor:plx-fusion]
+  Plasma Liner Experiment (PLX) — 1000× compression empirical reference.
+  Role: Benchmark for fusion-concentration discussion in
+        HEXAGONAL_CASCADE_CONCEPT_2026-04-11.txt.
+
+--------------------------------------------------------------------------------
+I.B — ECR + microwave plasma
+--------------------------------------------------------------------------------
+
+[anchor:popov-ecr]
+  Popov, O.A. — High Density Plasma Sources (NIST + industry literature).
+  Role: Electron Cyclotron Resonance cavity plasma patterns; double-cone
+        ignition; geometry overrides source location.
+  Cited in: GEOMETRY_SHAPES_PLASMA_PROVEN_2026-04-11.txt
+
+[anchor:liebermann-lichtenberg]
+  Lieberman, M.A.; Lichtenberg, A.J. (2005) Principles of Plasma Discharges
+  and Materials Processing, 2nd ed. (Wiley).
+  Role: Foundational reference for DBD, PDP, microcavity plasma devices
+        (3 μm to 500 μm); small-footprint K=8 decoh-control feasibility.
+
+--------------------------------------------------------------------------------
+I.C — Simulation engines
+--------------------------------------------------------------------------------
+
+[anchor:smilei]
+  SMILEI Particle-in-Cell (PIC) code (Derouillat et al. 2018, Comput. Phys.
+  Commun. 222, 351).
+  Role: Used for dual-torus PIC config (ABANDONED but preserved for
+        recreation).
+  Cited in: Applications/Simulation_Engines/SMILEI/smilei_dual_torus_config.py
+
+[anchor:basilisk]
+  Basilisk CFD framework (Popinet 2003+).
+  Role: Faraday wave runs (Hetzner BOX-1); cymatics cross-reference to
+        plasma surface-mode parametric instability.
+  Cited in: Applications/Cymatics/basilisk_smoke/
+
+[anchor:meep-fdtd]
+  Meep FDTD (Oskooi et al. 2010, Comput. Phys. Commun.).
+  Role: FDTD hex prism cavity simulation engine (CURRENT direction).
+  Cited in: Applications/Simulation_Engines/FDTD/fdtd_hex_prism.py
+
+--------------------------------------------------------------------------------
+I.D — Biology cross-pollination (plasma + matter synthesis)
+--------------------------------------------------------------------------------
+
+[anchor:dusty-plasma-crystals]
+  Dusty plasma crystals literature (Thomas, Morfill, Fortov et al. — 1994+).
+  Role: Cold-plasma cooling into geometric structures; PECVD-like
+        morphologies; cipher-aligned cavity matter synthesis exploration.
+  Cited in: plasma_phasing/biology/; Cipher/v13/THREAD_PLASMA_EVOLUTION.txt
+            §GVC pointer
+
+[anchor:pecvd]
+  Plasma-Enhanced Chemical Vapor Deposition literature.
+  Role: Materials morphology under cold plasma; cross-domain to biology
+        substrate formation.
+
+================================================================================
+II. INTERNAL CROSS-REFERENCES
+================================================================================
+
+--------------------------------------------------------------------------------
+II.A — Project files (plasma_phasing/)
+--------------------------------------------------------------------------------
+
+Evolution phase docs (2026-04-11):
+  DUAL_TORUS_CONCEPT_2026-04-11.txt              Phase 1 (ABANDONED — torus dead)
+  EXISTING_EXPERIMENTAL_EVIDENCE_2026-04-11.txt  Phase 2 (informed rejection)
+  GENERATOR_GEOMETRY_ANALYSIS_2026-04-11.txt     K-circuit mode-leakage diagnosis
+  HEXAGONAL_PRISM_DEVICE_2026-04-11.txt          Phase 3 device spec (CURRENT)
+  HEXAGONAL_CASCADE_CONCEPT_2026-04-11.txt       8th K-circuit (CASCADE CAPTURE)
+  HEXAGONAL_COUPLED_OSCILLATOR_2026-04-11.txt    Coupled-oscillator reading
+  FREQUENCY_TARGET_ANALYSIS_2026-04-11.txt       Phase 4 cold plasma 36 THz +
+                                                  7th harmonic 254 THz Ga-{7}
+  GEOMETRY_SHAPES_PLASMA_PROVEN_2026-04-11.txt   Empirical geometry catalog
+  idea_for_exploration.txt                       Open exploration ideas
+
+Simulation configs:
+  fdtd_hex_prism.py                              Hex prism FDTD (CURRENT)
+  smilei_dual_torus_config.py                    SMILEI PIC (ABANDONED arch.)
+
+biology/                                         Plasma + biology cross-research
+                                                 (cold plasma cooling, dusty
+                                                 plasma crystals, PECVD)
+
+--------------------------------------------------------------------------------
+II.B — Cross-corpus references
+--------------------------------------------------------------------------------
+
+| Need                                       | Go to                                                                   |
+|--------------------------------------------|-------------------------------------------------------------------------|
+| Full plasma evolution thread               | Cipher/v13/THREAD_PLASMA_EVOLUTION.txt                                  |
+| K=8 plasma framework findings              | Cipher/v13/findings/F_series/71 + 72                                    |
+| JJ-wall-plasma sandwich test               | Test Scripts/cipher_v13/F_T_tests/main/test_jj_wall_plasma_description  |
+| Plasma + nucleus targeting cross-thread    | Cipher/v13/THREAD_NUCLEAR_SUPER_RESONANT.txt                            |
+| Plasma + OAM cross-thread                  | Cipher/v13/THREAD_OAM.txt                                               |
+| Research studies (lasers + plasma)         | Research/research_studies/lasers_and_plasma_research.txt                |
+| Surveys (lasers + plasma)                  | Research/surveys/lasers_plasma_survey.txt                               |
+| GPG external research (cymatics+plasma)    | Research/geometric_phononic_generation/external_research/               |
+
+================================================================================
+III. K=8 PLASMA FRAMEWORK STATUS — CITATION-BACKED
+================================================================================
+
+Per F_series/71+72 evidence assessment:
+
+  Strong form (K=8 native plasma basis):
+    [FALSIFIED] — anchor:stix-textbook (canonical mode count = 12);
+                  anchor:keppens-2019 (rigorous count = 5 pairs / 10);
+                  SU(3) octet acts as OPERATORS on d=3 qutrits, NOT basis
+                  states
+
+  Composite form (K=8 from K=5 + K=3):
+    [WEAKLY_SUPPORTED] — artifactual at basis level; not single conservation
+
+  K=8 decoh-control role (plasma gating in compute):
+    [STRONGLY_VALIDATED] — anchor:drude-fdtd-ade tunable ω_p 0.5–10 GHz
+
+  Small-footprint feasibility:
+    [STRONGLY_SUPPORTED] — anchor:liebermann-lichtenberg microcavity heritage
+
+  K=7 prevalence (cipher's {7}-frustration):
+    [OBSERVED] — 7th harmonic at concentration; Ga-{7}-coordination target.
+    NOT on Fibonacci ladder; suggestive but not ladder-level anchor.
+
+================================================================================
+IV. OPEN DIRECTIONS — CITATIONS NEEDED
+================================================================================
+
+  - JJ-wall-plasma sandwich execution (pre-reg complete; awaiting run)
+  - Hex prism + cascade-capture experimental validation
+  - Cold plasma at 36 THz + 7th harmonic 254 THz Ga-coordination test
+  - K=7 anchor character (Fibonacci-ladder? Class-stratified?)
+  - K=8 SAM-OAM alternative to plasma (per finding 70 direction)
+
+When experimental work begins, add citations for:
+  - Ga-coordination spectroscopy reference data
+  - 36 THz + 254 THz cold-plasma generation literature
+  - Hex prism cavity Q-factor benchmarks
+  - 7th harmonic detection methodology
+
+================================================================================
+V. CROSS-REFERENCE TO BROADER BIBLIOGRAPHIES
+================================================================================
+
+| For                                          | Go to                                          |
+|----------------------------------------------|------------------------------------------------|
+| Corpus-wide master bibliography              | /Theory/bibliography.txt                       |
+| Cipher-scoped citation map                   | /Cipher/BIBLIOGRAPHY.txt                       |
+| F/T test slug-by-slug citations              | /Test Scripts/cipher_v13/F_T_tests/main/      |
+|                                              |   lookup_findings/BIBLIOGRAPHY.txt             |
+| Geometric phononic generation refs           | /Research/geometric_phononic_generation/      |
+|                                              |   BIBLIOGRAPHY.txt                             |
+
+================================================================================

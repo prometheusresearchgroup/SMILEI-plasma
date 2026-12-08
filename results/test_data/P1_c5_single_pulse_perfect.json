@@ -1,0 +1,123 @@
+{
+  "config": "P1",
+  "source_type": "single_pulse",
+  "material": "perfect",
+  "group": "Pulsed",
+  "n_probes": 13,
+  "n_interior": 2536,
+  "n_wall": 2307,
+  "grid_N": 24,
+  "steps": 200,
+  "dx_mm": 8.3333,
+  "f0_GHz": 0.75,
+  "pulse_spacing_steps": null,
+  "max_tip_rms": 3.2821819193332177e-10,
+  "mean_non_tip_rms": 0.015649498857386913,
+  "concentration_ratio": 0.0,
+  "max_rms": 0.10491755730044698,
+  "mean_rms": 0.008426653295649088,
+  "resonance_spectrum": [
+    {
+      "frequency": 787295821.6222,
+      "amplitude": 0.00024133
+    },
+    {
+      "frequency": 1574591643.2444,
+      "amplitude": 0.00016869
+    },
+    {
+      "frequency": 2755535375.6778,
+      "amplitude": 0.0
+    },
+    {
+      "frequency": 2361887464.8667,
+      "amplitude": 0.0
+    },
+    {
+      "frequency": 1968239554.0555,
+      "amplitude": 0.0
+    }
+  ],
+  "mode_count": 5,
+  "peak_Q_factors": [
+    1.33,
+    3.5,
+    1.67,
+    2.0,
+    2.0,
+    3.5,
+    3.0,
+    2.0,
+    4.0,
+    4.0
+  ],
+  "Q_max": 4.0,
+  "phase_coherence": 0.399547,
+  "initial_energy": 1.2404227645035348e-10,
+  "max_energy": 1.7394996554287445e-10,
+  "final_energy": 5.341694968297173e-12,
+  "energy_accumulation_ratio": 1.4023,
+  "energy_checkpoints": [
+    {
+      "step": 0,
+      "energy": 0.0
+    },
+    {
+      "step": 20,
+      "energy": 2.113505551126771e-11
+    },
+    {
+      "step": 40,
+      "energy": 1.7394996554287445e-10
+    },
+    {
+      "step": 60,
+      "energy": 4.110021697978361e-11
+    },
+    {
+      "step": 80,
+      "energy": 4.4221622891305046e-12
+    },
+    {
+      "step": 100,
+      "energy": 5.15123057057143e-12
+    },
+    {
+      "step": 120,
+      "energy": 5.341439096584466e-12
+    },
+    {
+      "step": 140,
+      "energy": 5.341689764126745e-12
+    },
+    {
+      "step": 160,
+      "energy": 5.341599124825125e-12
+    },
+    {
+      "step": 180,
+      "energy": 5.341636421379858e-12
+    },
+    {
+      "step": 190,
+      "energy": 5.341694968297173e-12
+    }
+  ],
+  "merit_figure": 0.0,
+  "elapsed_s": 0.1,
+  "per_probe_rms": {
+    "tip_0": 0.0,
+    "tip_1": 0.0,
+    "tip_2": 0.0,
+    "tip_3": 0.0,
+    "tip_4": 0.0,
+    "tip_5": 0.0,
+    "channel_0_1": 0.0,
+    "channel_1_2": 0.0023912,
+    "channel_2_3": 1e-08,
+    "channel_3_4": 0.0,
+    "channel_4_5": 0.00223772,
+    "channel_5_0": 0.0,
+    "torus_center": 0.10491756
+  }
+}

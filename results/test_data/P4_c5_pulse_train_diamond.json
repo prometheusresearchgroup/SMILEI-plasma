@@ -1,0 +1,91 @@
+{
+  "config": "P4",
+  "source_type": "pulse_train",
+  "material": "diamond",
+  "group": "Pulsed",
+  "n_probes": 13,
+  "n_interior": 2536,
+  "n_wall": 2307,
+  "grid_N": 24,
+  "steps": 200,
+  "dx_mm": 8.3333,
+  "f0_GHz": 0.75,
+  "pulse_spacing_steps": 67,
+  "max_tip_rms": 0.01947232591414372,
+  "mean_non_tip_rms": 1.313149802250472,
+  "concentration_ratio": 0.0148,
+  "max_rms": 8.182266291470194,
+  "mean_rms": 0.7144753236687588,
+  "resonance_spectrum": [],
+  "mode_count": 0,
+  "peak_Q_factors": [],
+  "Q_max": 0,
+  "phase_coherence": 0.94247,
+  "initial_energy": 2.8075295421814417e-09,
+  "max_energy": 7.520021050311243e-09,
+  "final_energy": 6.249869954899623e-09,
+  "energy_accumulation_ratio": 2.6785,
+  "energy_checkpoints": [
+    {
+      "step": 0,
+      "energy": 0.0
+    },
+    {
+      "step": 20,
+      "energy": 4.0577682880460486e-10
+    },
+    {
+      "step": 40,
+      "energy": 3.798599212956333e-09
+    },
+    {
+      "step": 60,
+      "energy": 8.883768165546257e-10
+    },
+    {
+      "step": 80,
+      "energy": 7.317200664824774e-12
+    },
+    {
+      "step": 100,
+      "energy": 7.016188185993144e-10
+    },
+    {
+      "step": 120,
+      "energy": 7.281208080911483e-09
+    },
+    {
+      "step": 140,
+      "energy": 5.551501480738352e-09
+    },
+    {
+      "step": 160,
+      "energy": 1.2655011483175826e-09
+    },
+    {
+      "step": 180,
+      "energy": 2.415968092250864e-09
+    },
+    {
+      "step": 190,
+      "energy": 6.249869954899623e-09
+    }
+  ],
+  "merit_figure": 0.0,
+  "elapsed_s": 0.1,
+  "per_probe_rms": {
+    "tip_0": 0.01404322,
+    "tip_1": 0.0172093,
+    "tip_2": 0.01738955,
+    "tip_3": 0.01281879,
+    "tip_4": 0.01519741,
+    "tip_5": 0.01947233,
+    "channel_0_1": 0.11416001,
+    "channel_1_2": 0.11913558,
+    "channel_2_3": 0.34706958,
+    "channel_3_4": 0.186439,
+    "channel_4_5": 0.08813898,
+    "channel_5_0": 0.15483918,
+    "torus_center": 8.18226629
+  }
+}

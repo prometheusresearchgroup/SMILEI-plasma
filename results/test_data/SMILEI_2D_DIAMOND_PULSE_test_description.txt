@@ -1,0 +1,243 @@
+================================================================================
+  SMILEI 2D — DIAMOND FILTERING + f|t PULSE TIMING COMPARISON
+  C5 Toroid Cross-Section — 2×2 Matrix Test
+  Date: 2026-04-05
+  Status: PRE-REGISTERED PREDICTIONS — OUTCOME AGNOSTIC
+================================================================================
+
+TEST ID: SMILEI-2D-DIAMOND-PULSE-001
+
+PURPOSE:
+  Determine whether DIAMOND FREQUENCY FILTERING and f|t PULSE TIMING
+  independently and jointly improve ion heating and concentration in
+  the C5 toroid geometry. This isolates the two design innovations
+  beyond raw geometric concentration (already proven).
+
+  The geometry works (HPC-035: 80,498x EM, Smilei v2: 87x ion heating).
+  This test asks: do diamond walls and f|t timing make it work BETTER?
+
+
+================================================================================
+  THE 2×2 MATRIX
+================================================================================
+
+  Two independent variables, each with two levels:
+
+  VARIABLE 1: FREQUENCY FILTERING (diamond wall effect)
+    Multi-mode:  EM drive splits energy between ECR frequency and
+                 its second harmonic. Models a cavity without diamond
+                 where multiple modes coexist. Half the energy is at
+                 the resonant frequency, half is off-resonance.
+    Single-mode: EM drive puts ALL energy at ECR frequency.
+                 Models diamond-filtered cavity where only the
+                 resonant mode survives (HPC-036: 0.942 coherence).
+
+  VARIABLE 2: TIMING (f|t decoherence cycle)
+    Continuous:  EM drive runs at constant power. No timing.
+    f|t pulsed:  EM drive fires during convergence crossing (~14.5 ns),
+                 OFF during ion transit (~167 ns). 8% duty cycle.
+                 Pulse timing derived from ion bounce period.
+
+  CONFIGURATIONS:
+    A: Multi-mode  + Continuous  = Baseline (raw geometry only)
+    B: Single-mode + Continuous  = Diamond filtering only
+    C: Multi-mode  + f|t pulsed  = Pulse timing only
+    D: Single-mode + f|t pulsed  = FULL DESIGN
+
+  ENERGY NORMALIZATION (protocol enforced):
+    All four configs inject IDENTICAL total energy.
+    Multi-mode: amplitude A/√2 at ω_drive + A/√2 at 2×ω_drive
+    Single-mode: amplitude A at ω_drive
+    Total energy: (A/√2)² + (A/√2)² = A² for multi-mode = A² for single ✓
+    Pulsed: amplitude scaled up by √(1/duty_cycle) so time-averaged
+    power equals continuous. Fair comparison at matched energy.
+
+
+================================================================================
+  DEVICE UNDER TEST (2D cross-section)
+================================================================================
+
+  Geometry: 2D r-z cross-section through C5 torus
+    Torus: circular cross-section at R_major = 8 cm, R_minor = 1.5 cm
+    Bicone: 35° half-angle, extends from inner torus wall toward axis
+    Convergence zone: near r = 0 (the axis)
+
+  This 2D slice captures:
+    - Torus tube cross-section ✓
+    - One bicone focusing channel ✓
+    - Convergence zone ✓
+    - Ion bounce between bicone tip and convergence ✓
+    - ECR heating (electron gyration in B-field) ✓
+
+  This 2D slice does NOT capture:
+    - 6-bicone ring structure (only sees one channel)
+    - Connecting channels between bicones
+    - Toroidal recirculation around the ring
+    - 3D escape paths
+
+  For testing diamond filtering and pulse timing, the 2D slice is
+  sufficient. These are LOCAL effects — they don't depend on the
+  full 3D ring topology.
+
+
+================================================================================
+  SIMULATION SPECIFICATIONS
+================================================================================
+
+  Code: Smilei PIC (electromagnetic, relativistic)
+  Geometry: 2Dcartesian (r-z plane)
+
+  Normalization: reference density chosen so skin depth = 1 cm
+    n_ref = 2.828×10¹⁷ m⁻³
+    ω_ref = 2.998×10¹⁰ rad/s
+    n_actual = 848.6 × n_ref
+
+  Grid: 160 × 40 cells (Lr = 20, Lz = 5 skin depths)
+    dr = dz = 0.125 skin depths = 1.25 mm per cell
+    Tube: 24 cells across diameter (3 cm / 1.25 mm)
+
+  Timestep: CFL-limited, dt = 0.95 × dx / √2 ≈ 0.0840
+  Steps: ~142,857 (t_sim = 12,000 normalized ≈ 400 ns)
+  Ion bounces covered: 2.2
+
+  Particles: 16 per cell per species (2D needs more for statistics)
+  Species: deuterium, electron, UV electrons, He-3, neutron
+
+  Estimated runtime: ~8-15 hours per config on 8 cores
+  Total for all 4 configs: ~32-60 hours (1.5-2.5 days)
+
+  Boundary conditions:
+    EM: Silver-Muller (absorbing at domain edge)
+    Particles: reflective (confined by geometry)
+
+
+================================================================================
+  PHYSICS COMPONENTS — CHECKLIST
+================================================================================
+
+  [1] GEOMETRY: Torus cross-section + bicone at 35°
+      Source: HPC-035 winning C5 configuration
+      In code: torus_density function returns n_actual inside, 0 outside
+
+  [2] DIAMOND WALLS: Modeled via EM drive frequency content
+      Source: HPC-036 (0.942 coherence, zero modes, single filter)
+      In code: single-mode vs multi-mode antenna time profile
+      LIMITATION: Smilei cannot model dielectric walls directly.
+      The diamond effect is captured through its CONSEQUENCE
+      on the EM field spectrum (single vs multiple frequencies).
+      Justified because diamond's role IS frequency selection.
+
+  [3] ECR DRIVE: Antenna at TE11/cyclotron frequency
+      Source: Resonance drive design (tube TE11 = ECR at 0.209 T)
+      In code: Antenna with Jz at ω_drive = 1.227 normalized
+      f_drive = 5.856 GHz, matching tube TE11 and electron cyclotron
+
+  [4] MAGNETIC FIELD: 0.209 T toroidal (ECR-matched)
+      Source: Derived from tube geometry → TE11 → B for ECR match
+      In code: ExternalField Bz (out-of-plane in 2D = toroidal)
+      Note: at 0.209 T, ion gyroradius >> tube. Geometry confines,
+      not magnets. B-field provides ECR coupling, not confinement.
+
+  [5] f|t PULSE TIMING: ON at convergence, OFF during transit
+      Source: TLT decoherence rules, ion bounce period
+      In code: time_profile gates antenna ON for pulse_width_norm,
+      OFF for remainder of t_bounce_norm period
+      Pulse period: 5,448 normalized = 181.6 ns
+      Pulse width: 434 normalized = 14.5 ns
+      Duty cycle: 8.0%
+
+  [6] UV PHOTOELECTRONS: From tungsten bicone tips
+      Source: Design doc, space charge neutralization
+      In code: uv_electrons species at tip positions, 10% of n_actual
+      Temperature: 0.1 eV, flow toward convergence zone
+
+  [7] COULOMB COLLISIONS: All species pairs
+      D-D (with nuclear reaction), D-e, e-e, D-UV, e-UV
+      Source: Standard plasma physics
+      In code: 5 Collisions blocks, coulomb_log = 10
+
+  [8] D-D FUSION: Native Smilei tracking
+      Reaction: D(d,n)He³
+      Products: He-3 (atomic_number=2) + neutron (atomic_number=0)
+      Source: Smilei CollisionalFusionDD with tabulated cross-sections
+
+  [9] ENERGY NORMALIZATION: Enforced between all 4 configs
+      Multi-mode and single-mode inject same time-averaged power
+      Pulsed configs scale amplitude to match continuous power
+      Protocol: Energy Normalization Gate
+
+
+================================================================================
+  PRE-REGISTERED PREDICTIONS
+================================================================================
+
+  These are predictions, not pass/fail criteria.
+
+  P1. DIAMOND FILTERING IMPROVES HEATING
+      B (single-mode continuous) should heat ions more than
+      A (multi-mode continuous). Diamond puts all energy at the
+      ECR frequency → more efficient electron heating → more
+      ion heating via collisions.
+      Expected improvement: 20-50% higher ion kinetic energy.
+
+  P2. f|t PULSING IMPROVES CONCENTRATION
+      C (multi-mode pulsed) should concentrate ions at convergence
+      more than A (multi-mode continuous). Pulsing at the bounce
+      frequency synchronizes energy input with ion density peaks.
+      Expected improvement: 30-100% higher peak concentration.
+
+  P3. EFFECTS COMPOUND (NOT JUST ADDITIVE)
+      D (single-mode + pulsed) should outperform the sum of
+      individual improvements: D > (B-A) + (C-A) + A.
+      Coherent energy at the right frequency AND at the right time
+      should produce nonlinear synergy.
+
+  P4. WRONG TIMING IS WORSE THAN NO TIMING
+      If we had configs at wrong pulse frequencies (2× or 0.5×
+      bounce), they should perform WORSE than continuous (A).
+      Not tested in this run but predicted from theory.
+
+  P5. FUSION EVENTS TRACK ION ENERGY
+      He-3 and neutron production should correlate with ion
+      kinetic energy at convergence. Config D should produce
+      the most fusion events.
+
+  P6. PHASE COHERENCE
+      Single-mode configs (B, D) should show higher EM phase
+      coherence than multi-mode (A, C), consistent with HPC-036
+      diamond data (0.942 vs 0.40-0.58).
+
+
+================================================================================
+  METRICS MEASURED
+================================================================================
+
+  For each config, track:
+    1. Ion kinetic energy vs time (Ukin_deuterium)
+    2. Ion density at convergence (r < 1 skin depth)
+    3. Ion density at torus (background reference)
+    4. Concentration ratio = convergence / background
+    5. He-3 particle count vs time (fusion events)
+    6. Neutron particle count vs time
+    7. Total EM energy vs time
+    8. Energy conservation (total energy balance)
+    9. Ion energy spectrum at convergence
+   10. Phase coherence of EM field (spatial correlation)
+
+
+================================================================================
+  DATA PRESERVATION
+================================================================================
+
+  Results saved to: fusion_resonant_toroid/smilei_2d_comparison/
+    config_A/  — multi-mode continuous
+    config_B/  — single-mode continuous
+    config_C/  — multi-mode f|t pulsed
+    config_D/  — single-mode f|t pulsed
+    analysis/  — comparison plots and summary
+
+  All raw data retained. No post-hoc filtering.
+  This test description written BEFORE the simulation code.
+
+
+================================================================================

@@ -1,0 +1,129 @@
+========================================================================
+PIC-001: PARTICLE-IN-CELL SIMULATION OF C5 TOROID
+========================================================================
+  Grid: 96^3 = 884,736 cells
+  Steps: 20,000
+  Max particles: 200,000
+  Voltage: 30000 V
+  Device size: 0.2 m
+
+[1/4] Building C5 geometry...
+  Geometry: N=96, free_cells=159075, wall_cells=37152, convergence_cells=3743
+  Geometry built in 0.4s
+
+[2/4] Computing electrostatic field...
+  E-field: max=7.20e+06 V/m, mean=4.38e+05 V/m
+  Field computed in 0.0s
+
+[3/4] Running PIC simulation...
+  Timestep: dt=1.229e-10 s, v_max=1.695e+06 m/s, dx=2.083e-03 m
+
+  === PIC SIMULATION START ===
+  Steps: 20000, injection: first 2000 steps @ 100/step
+  Space charge update every 10 steps
+  dt = 1.229e-10 s, total time = 2.459e-06 s
+  Step      0/20000: active=   100, injected=   100, lost=    0, conc=0.0x, rate=12 steps/s, ETA=1625s
+  Step    400/20000: active= 40100, injected= 40100, lost=    0, conc=0.0x, rate=69 steps/s, ETA=286s
+  Step    800/20000: active= 80100, injected= 80100, lost=    0, conc=0.3x, rate=54 steps/s, ETA=353s
+  Step   1200/20000: active=120100, injected=120100, lost=    0, conc=0.3x, rate=46 steps/s, ETA=410s
+  Step   1600/20000: active=160097, injected=160100, lost=    3, conc=0.2x, rate=40 steps/s, ETA=462s
+  Step   2000/20000: active=199964, injected=200000, lost=   36, conc=0.2x, rate=35 steps/s, ETA=511s
+  Step   2400/20000: active=199921, injected=200000, lost=   79, conc=0.3x, rate=31 steps/s, ETA=573s
+  Step   2800/20000: active=199889, injected=200000, lost=  111, conc=0.3x, rate=28 steps/s, ETA=611s
+  Step   3200/20000: active=199858, injected=200000, lost=  142, conc=0.2x, rate=26 steps/s, ETA=635s
+  Step   3600/20000: active=199812, injected=200000, lost=  188, conc=0.2x, rate=25 steps/s, ETA=649s
+  Step   4000/20000: active=199804, injected=200000, lost=  196, conc=0.3x, rate=24 steps/s, ETA=655s
+  Step   4400/20000: active=199797, injected=200000, lost=  203, conc=0.2x, rate=24 steps/s, ETA=657s
+  Step   4800/20000: active=199788, injected=200000, lost=  212, conc=0.2x, rate=23 steps/s, ETA=655s
+  Step   5200/20000: active=199777, injected=200000, lost=  223, conc=0.2x, rate=23 steps/s, ETA=650s
+  Step   5600/20000: active=199771, injected=200000, lost=  229, conc=0.3x, rate=22 steps/s, ETA=643s
+  Step   6000/20000: active=199767, injected=200000, lost=  233, conc=0.2x, rate=22 steps/s, ETA=634s
+  Step   6400/20000: active=199760, injected=200000, lost=  240, conc=0.3x, rate=22 steps/s, ETA=623s
+  Step   6800/20000: active=199750, injected=200000, lost=  250, conc=0.2x, rate=22 steps/s, ETA=611s
+  Step   7200/20000: active=199743, injected=200000, lost=  257, conc=0.2x, rate=21 steps/s, ETA=597s
+  Step   7600/20000: active=199740, injected=200000, lost=  260, conc=0.2x, rate=21 steps/s, ETA=583s
+  Step   8000/20000: active=199734, injected=200000, lost=  266, conc=0.3x, rate=21 steps/s, ETA=568s
+  Step   8400/20000: active=199727, injected=200000, lost=  273, conc=0.2x, rate=21 steps/s, ETA=552s
+  Step   8800/20000: active=199725, injected=200000, lost=  275, conc=0.3x, rate=21 steps/s, ETA=537s
+  Step   9200/20000: active=199721, injected=200000, lost=  279, conc=0.2x, rate=21 steps/s, ETA=521s
+  Step   9600/20000: active=199718, injected=200000, lost=  282, conc=0.2x, rate=21 steps/s, ETA=504s
+  Step  10000/20000: active=199710, injected=200000, lost=  290, conc=0.2x, rate=21 steps/s, ETA=486s
+  Step  10400/20000: active=199705, injected=200000, lost=  295, conc=0.2x, rate=20 steps/s, ETA=469s
+  Step  10800/20000: active=199702, injected=200000, lost=  298, conc=0.2x, rate=20 steps/s, ETA=451s
+  Step  11200/20000: active=199695, injected=200000, lost=  305, conc=0.2x, rate=20 steps/s, ETA=432s
+  Step  11600/20000: active=199694, injected=200000, lost=  306, conc=0.2x, rate=20 steps/s, ETA=414s
+  Step  12000/20000: active=199688, injected=200000, lost=  312, conc=0.2x, rate=20 steps/s, ETA=396s
+  Step  12400/20000: active=199686, injected=200000, lost=  314, conc=0.3x, rate=20 steps/s, ETA=377s
+  Step  12800/20000: active=199679, injected=200000, lost=  321, conc=0.3x, rate=20 steps/s, ETA=358s
+  Step  13200/20000: active=199677, injected=200000, lost=  323, conc=0.3x, rate=20 steps/s, ETA=339s
+  Step  13600/20000: active=199670, injected=200000, lost=  330, conc=0.3x, rate=20 steps/s, ETA=320s
+  Step  14000/20000: active=199667, injected=200000, lost=  333, conc=0.3x, rate=20 steps/s, ETA=300s
+  Step  14400/20000: active=199662, injected=200000, lost=  338, conc=0.3x, rate=20 steps/s, ETA=281s
+  Step  14800/20000: active=199656, injected=200000, lost=  344, conc=0.2x, rate=20 steps/s, ETA=261s
+  Step  15200/20000: active=199654, injected=200000, lost=  346, conc=0.2x, rate=20 steps/s, ETA=242s
+  Step  15600/20000: active=199654, injected=200000, lost=  346, conc=0.2x, rate=20 steps/s, ETA=222s
+  Step  16000/20000: active=199653, injected=200000, lost=  347, conc=0.2x, rate=20 steps/s, ETA=202s
+  Step  16400/20000: active=199650, injected=200000, lost=  350, conc=0.2x, rate=20 steps/s, ETA=182s
+  Step  16800/20000: active=199650, injected=200000, lost=  350, conc=0.2x, rate=20 steps/s, ETA=162s
+  Step  17200/20000: active=199650, injected=200000, lost=  350, conc=0.2x, rate=20 steps/s, ETA=142s
+  Step  17600/20000: active=199649, injected=200000, lost=  351, conc=0.3x, rate=20 steps/s, ETA=122s
+  Step  18000/20000: active=199649, injected=200000, lost=  351, conc=0.3x, rate=20 steps/s, ETA=102s
+  Step  18400/20000: active=199647, injected=200000, lost=  353, conc=0.2x, rate=20 steps/s, ETA=82s
+  Step  18800/20000: active=199647, injected=200000, lost=  353, conc=0.3x, rate=20 steps/s, ETA=61s
+  Step  19200/20000: active=199645, injected=200000, lost=  355, conc=0.2x, rate=20 steps/s, ETA=41s
+  Step  19600/20000: active=199645, injected=200000, lost=  355, conc=0.2x, rate=20 steps/s, ETA=20s
+
+  === SIMULATION COMPLETE in 1024.5s ===
+
+[4/4] Saving results...
+  Results saved to: /root/test_data/PIC_001_results_20260404_232143.json
+
+========================================================================
+PIC-001 RESULTS SUMMARY
+========================================================================
+  EM concentration (HPC-035):      80,498x
+  PARTICLE concentration (PIC-001): 0.3x
+  Peak concentration (any cell):    43.5x
+  Density at convergence zone:      0.3260
+  Density at torus body:            1.3028
+
+  Recirculation:
+    Mean passes through convergence: 0.9
+    Max passes:                      29
+    Ions that reached convergence:   13199 / 199964
+
+  Wall collisions:
+    Mean hits per ion:    27.5
+    Max hits:             4768
+
+  Energy at convergence zone:
+    Mean: 63716.0 eV
+    Max:  112502.1 eV
+    Ions: 1164
+
+  Particle survival:
+    Injected: 200,000
+    Active:   199,644
+    Lost:     356
+    Survival: 99.8%
+
+  Simulation time: 1024.5s
+
+------------------------------------------------------------------------
+PRE-REGISTERED PREDICTIONS CHECK:
+------------------------------------------------------------------------
+  1. Particle < EM (80498x):     PASS (0.3x)
+  2. Higher than fusor (>1x):    FAIL (0.3x)
+  3. Multiple passes (>10):      PASS (max=29)
+  4. Space charge limits conc:   (compare with/without -- future test)
+  5. Bicone directs flow:        PASS
+  6. 100-1000x range:            OUTSIDE RANGE (0.3x)
+
+  FALSIFICATION:
+    Conc < 10x (geometry fails):     TRIGGERED
+    All ions wall-lost in 1 pass:    NOT TRIGGERED
+    No accumulation (space charge):  TRIGGERED
+
+========================================================================
+Output: /root/test_data/PIC_001_results_20260404_232143.json
+========================================================================

@@ -1,0 +1,66 @@
+{
+  "geometry": "C5_Torus_Bicone_Chain",
+  "group": "Hybrid",
+  "n_probes": 19,
+  "n_interior": 368299,
+  "n_wall": 66871,
+  "grid_N": 128,
+  "steps": 5000,
+  "max_tip_rms": 5.916468138141104,
+  "mean_non_tip_rms": 7.349863893560434e-05,
+  "concentration_ratio": 80497.6558,
+  "max_rms": 5.916468138141104,
+  "mean_rms": 0.9341947080866507,
+  "std_rms": 2.1572565637779553,
+  "resonance_spectrum": [
+    {
+      "frequency": 2985445846.0749,
+      "amplitude": 2.05050974
+    },
+    {
+      "frequency": 8321478260.0554,
+      "amplitude": 0.0
+    }
+  ],
+  "mode_count": 2,
+  "spectral_width": 5336032413.9805,
+  "peak_Q_factors": [
+    13.0,
+    13.0,
+    13.0,
+    13.33,
+    13.0,
+    13.0,
+    13.0,
+    12.67,
+    9.75,
+    13.0
+  ],
+  "Q_max": 13.33,
+  "phase_coherence": 0.505885,
+  "total_spectral_density": 198.23838,
+  "merit_figure": 542831.2404,
+  "total_energy_final": 1.2612920430310481e-10,
+  "elapsed_s": 195.8,
+  "per_probe_rms": {
+    "tip_0": 5.91646814,
+    "tip_1": 4.448e-05,
+    "tip_2": 5.9160885,
+    "tip_3": 0.00012557,
+    "tip_4": 5.91593936,
+    "tip_5": 7.792e-05,
+    "channel_0_1": 9.596e-05,
+    "channel_1_2": 0.0,
+    "channel_2_3": 4.826e-05,
+    "channel_3_4": 7.191e-05,
+    "channel_4_5": 0.0,
+    "channel_5_0": 0.00010814,
+    "torus_center": 2.081e-05,
+    "ring_0": 0.00016312,
+    "ring_1": 0.0,
+    "ring_2": 7.247e-05,
+    "ring_3": 0.00011952,
+    "ring_4": 0.0,
+    "ring_5": 0.0002553
+  }
+}

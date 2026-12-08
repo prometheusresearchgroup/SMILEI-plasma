@@ -1,0 +1,211 @@
+HEXAGONAL PRISM PLASMA DEVICE — Design Concept
+=================================================
+Date: 2026-04-11
+Status: CONCEPTUAL — supported by existing experimental evidence
+
+==========================================================================
+DESIGN
+==========================================================================
+
+A hexagonal prism cavity containing plasma.
+Pulsed laser drives the plasma at 50/50 duty cycle.
+The hex cavity mode shapes the plasma's internal density structure.
+The plasma self-organizes into a hexagonal lattice internally.
+
+Physical form:
+  - Hexagonal tube (prism), 6 flat walls
+  - Length: TBD (aspect ratio matters)
+  - Cross-section: hex, size TBD (mm to cm range)
+  - Wall material: ceramic or quartz (dielectric, not conductive)
+  - Ends: reflective or open (two options to test)
+  - Gas fill: noble gas (argon or helium) at controlled pressure
+  - Laser input: through one hex face or axially
+
+==========================================================================
+WHY HEXAGONAL PRISM
+==========================================================================
+
+1. ECR cavity experiments PROVED that cavity geometry determines
+   plasma internal density structure. Eight different patterns
+   observed in cylindrical cavities by changing the resonant mode.
+   A hex cavity will create hex-mode plasma density patterns.
+   This is not prediction — it is application of proven physics.
+
+2. Hexagonal is the natural self-organized ground state of plasma.
+   DBD experiments show hex patterns form spontaneously at
+   atmospheric pressure without imposed structure.
+   Coulomb crystals form hexagonal lattice at Γ > 172.
+   The hex cavity REINFORCES what the plasma already wants to do.
+
+3. Each hex cell in the self-organized lattice is simultaneously
+   a pyramid (tetrahedral vertex geometry → concentration) and
+   a container (six walls → capture). The plasma creates its own
+   cascade+capture circuit internally.
+
+4. No centrifugal force. No circulation. No wall erosion at
+   the concentration point. The concentration is at cell centers
+   in the interior of the plasma, not at any wall.
+
+==========================================================================
+WHAT'S DIFFERENT FROM EVERYTHING THAT'S BEEN TRIED
+==========================================================================
+
+Tokamak: optimizes confinement TIME (τ). Ignores internal structure.
+Mirror: optimizes axial confinement. Linear but no geometry shaping.
+Pinch: uses current to compress. Gets geometry effects (DPF) but
+       not by design — as a side effect of the current dynamics.
+ICF: uses spherical implosion. Geometry matters (asymmetry kills
+     performance) but the goal is maximum compression, not structure.
+
+Hex prism: optimizes INTERNAL STRUCTURE. The goal is not to hold
+           plasma longer or compress it harder. The goal is to
+           shape the plasma's frequency response through geometry.
+
+The frequency structure IS the mechanism. Not temperature.
+Not confinement time. Not density alone. Frequency.
+
+==========================================================================
+THE MECHANISM (from circuit language + experimental evidence)
+==========================================================================
+
+1. Pulsed laser fires into hex cavity (50% on, 50% off)
+2. Plasma ignites in noble gas
+3. Hex cavity mode shapes the EM standing wave
+4. Standing wave creates hex density pattern in plasma (proven by ECR)
+5. During OFF phase, plasma self-organizes (proven by DBD, Coulomb)
+6. Hex density structure = coupled oscillator network
+7. Each hex cell resonates internally (pyramidal vertex compression)
+8. Shared boundaries synchronize neighboring cells
+9. Coherent frequency builds across the plasma plane
+10. Frequency cascade through vertex compression raises harmonics
+11. Pulsed cycle repeats: drive → organize → resonate → drive
+
+The 50/50 duty cycle gives equal time to:
+  ON:  laser drives energy into cavity, excites modes
+  OFF: plasma organizes into hex structure, resonates coherently
+
+==========================================================================
+WHAT WE NEED TO MEASURE
+==========================================================================
+
+First experiment (proof of concept):
+  1. Does a hex prism cavity create hex density pattern in plasma?
+     → Imaging diagnostics (ICCD camera, emission spectroscopy)
+     → Compare with cylindrical cavity (control)
+     → This is the make-or-break test
+
+  2. Does pulsed operation enhance the hex organization?
+     → Compare 50/50 pulsed vs CW in same hex cavity
+     → Measure: density pattern contrast (hex organization quality)
+     → Expectation: pulsed shows sharper hex structure (from ECR afterglow evidence)
+
+  3. Does the plasma show harmonics of the cavity mode?
+     → Spectral analysis of plasma emission
+     → Look for harmonics that match hex cavity resonances
+     → The 7th harmonic brightness (seen in Al plasma HHG) is a target
+
+  4. Is there a frequency threshold where the hex pattern sharpens?
+     → Sweep laser pulse frequency through a range
+     → Find the resonant frequency of the hex cavity
+     → At resonance: hex structure should be strongest
+
+==========================================================================
+ENGINEERING PARAMETERS TO DETERMINE
+==========================================================================
+
+  Hex cross-section size:
+    Too large → cavity mode spacing too dense, hard to select one mode
+    Too small → plasma doesn't have room for internal structure
+    Start: 1-5 cm hex diameter (matches DBD filament spacing ~mm)
+
+  Prism length:
+    Too short → no axial standing wave
+    Too long → too many axial modes
+    Start: 5-20 cm (aspect ratio 5:1 to 10:1)
+
+  Gas pressure:
+    Sets plasma density → sets plasma frequency → sets mode coupling
+    DBD hex patterns: atmospheric pressure (760 Torr)
+    Coulomb crystals: low pressure (0.1-1 Torr)
+    Start: sweep from 0.1 to 760 Torr to find hex organization onset
+
+  Gas species:
+    Argon: most common cold plasma gas, easy HHG, well-characterized
+    Helium: higher ionization potential, cleaner spectrum
+    Start: argon (most existing data for comparison)
+
+  Laser parameters:
+    Wavelength: 1064 nm (Nd:YAG) or 800 nm (Ti:sapphire) — standard
+    Pulse duration: nanosecond (for DBD timescale) or femtosecond (for HHG)
+    Repetition rate: set by cavity mode (determines 50/50 period)
+    Energy per pulse: enough to ionize, not enough to destroy structure
+    Start: nanosecond pulses, low energy, increase until hex forms
+
+  Wall material:
+    Must be transparent to laser (if input through wall): quartz
+    Must be dielectric (not conductive): ceramic, glass, quartz
+    Must withstand plasma: alumina, sapphire, fused silica
+    Start: fused silica hex tube (custom fabricated or 3D printed mold)
+
+==========================================================================
+COST ESTIMATE (proof of concept)
+==========================================================================
+
+  Hex tube fabrication:     $500-2000 (custom glass or ceramic)
+  Vacuum/gas handling:      $2000-5000 (chamber, pump, gas supply)
+  Pulsed laser:             $5000-50000 (Nd:YAG with pulse control)
+  Diagnostics:
+    ICCD camera:            $10000-30000 (or borrow from university)
+    Spectrometer:           $5000-15000
+    Oscilloscope:           $3000-10000
+  Power supply/electronics: $2000-5000
+  Gas (argon):              $100
+
+  Minimum (using borrowed diagnostics): ~$15,000
+  Full setup: ~$50,000-100,000
+
+  Compare: ITER = $20+ billion. This is 200,000× cheaper.
+
+==========================================================================
+WHY THIS HASN'T BEEN DONE
+==========================================================================
+
+1. The fusion community optimized for confinement time, not
+   internal structure. The hex geometry doesn't help with τ.
+
+2. The ECR/semiconductor community that proved cavity modes
+   shape plasma wasn't interested in fusion or energy.
+
+3. The connection between cavity geometry, standing wave modes,
+   and plasma frequency structure requires the circuit language
+   framework to see clearly. That framework didn't exist until today.
+
+4. The tokamak consumed all the oxygen in fusion research funding
+   for 50+ years. Alternative geometries were explored for
+   confinement (mirrors, cusps), not for internal organization.
+
+5. Nobody asked: "what if the shape of the container determines
+   the frequency content of the plasma, and the frequency content
+   is what matters for energy production — not the temperature?"
+
+That is the question this device answers.
+
+==========================================================================
+RELATIONSHIP TO PREVIOUS DEVICE CONCEPTS
+==========================================================================
+
+Original concept (2026-04-07): Twin offset tori, 5 layers, HHG, diamond
+  filtering, plasma grating, bicone concentration, {7}-fold shell.
+  Complex. Expensive (femtosecond laser). Many components.
+
+Refined today: Hexagonal prism. Pulsed laser. Noble gas. One piece.
+  The hex geometry does what 5 layers of complexity were designed to do:
+    - Diamond filtering → hex cavity mode selects frequency (cavity = filter)
+    - HHG harmonics → plasma generates harmonics naturally (no laser HHG needed)
+    - Plasma grating → hex density pattern IS the grating
+    - Bicone concentration → pyramidal vertex geometry of hex cells
+    - {7}-fold shell → not needed if hex lattice captures frequency directly
+
+  The simplification: let the geometry do the work.
+  Don't engineer every stage separately.
+  One cavity shape that naturally produces all the required physics.

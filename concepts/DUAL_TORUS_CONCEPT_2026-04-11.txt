@@ -1,0 +1,204 @@
+DUAL COUNTER-ROTATING TORUS — Design Concept & Simulation Plan
+================================================================
+Date: 2026-04-11
+Status: CONCEPTUAL → PIC SIMULATION DESIGN
+Origin: Session refinement of hexagonal cascade capture concept
+
+==========================================================================
+CONCEPT
+==========================================================================
+
+Two plasma streams in a single torus, counter-rotating at different speeds.
+
+Stream A: clockwise at speed v₁
+Stream B: counterclockwise at speed v₂
+Speed ratio: v₁/v₂ to be determined (theory ratios as starting point)
+
+Where streams cross:
+  1. BEAT FREQUENCY: f_beat = |f₁ - f₂| — natural f|t pulsing
+     No external pulse generator needed. The speed differential IS the pulse.
+  2. SHEAR COMPRESSION: counter-streaming ions compress at the interface
+     Density amplification BEYOND centrifugal (additive with geometry)
+  3. PLASMA GRATING: counter-propagating waves create standing interference
+     Periodic density modulation at the crossing zone
+  4. COMBINATION TONES: two different harmonic spectra produce new frequencies
+     at the sum and difference of each pair
+
+==========================================================================
+WHY DUAL TORUS SOLVES PREVIOUS PROBLEMS
+==========================================================================
+
+Wall erosion:
+  Single torus → plasma concentrates at outer wall → erodes metal
+  Dual torus → concentration is at SHEAR ZONE between streams
+  The shear zone is in the MIDDLE of the plasma, not at a wall
+  No metal contact at the concentration point
+
+Natural pulsing:
+  Single torus → needs external pulse modulation
+  Dual torus → beat frequency from speed differential IS the pulse
+  The f|t duty cycle emerges from the geometry, not from electronics
+
+Frequency generation:
+  Single torus → plasma frequency set by bulk density
+  Dual torus → shear compression creates LOCAL density spike
+  Local density spike → higher local plasma frequency
+  The concentration zone generates its own elevated frequency
+
+Self-organization:
+  Single torus → needs external hex structure for capture
+  Dual torus → Kelvin-Helmholtz instability at shear zone
+  KH vortices in 2D plasma can organize hexagonally
+  The shear CREATES the hex pattern → no physical lattice needed
+
+==========================================================================
+SPEED RATIO OPTIONS
+==========================================================================
+
+From TLT dimensional ratios:
+  3D/2D: v₁/v₂ = 1.618 (golden ratio)
+  4D/3D: v₁/v₂ = 1.707 (√(1+sin45°))
+  Generic: v₁/v₂ = √φ = 1.272 (dimensional scaling)
+
+From practical physics:
+  ECR resonance matching: v₁/v₂ = f_ECR / f_bounce
+  KH instability onset: shear velocity > local sound speed
+  Compression optimization: v₁ + v₂ determines impact energy
+
+For PIC simulation: test multiple ratios
+  Run 1: v₁/v₂ = 1.0 (equal speeds, symmetric — baseline)
+  Run 2: v₁/v₂ = 1.618 (golden ratio)
+  Run 3: v₁/v₂ = 1.707 (4D ratio)
+  Run 4: v₁/v₂ = 2.0 (double speed — maximum shear)
+
+==========================================================================
+PIC SIMULATION CAPABILITIES & LIMITATIONS
+==========================================================================
+
+WHAT SMILEI WILL CORRECTLY CAPTURE:
+  ✓ Two counter-propagating plasma streams (two species, opposite v)
+  ✓ EM field self-consistency (fields from both streams interact)
+  ✓ Density compression at shear zone (particles pile up naturally)
+  ✓ Beat frequencies (emerge from particle dynamics, not imposed)
+  ✓ Coulomb collisions between streams (binary collision module)
+  ✓ Fusion events if energies sufficient (nuclear reaction module)
+  ✓ Standing wave interference patterns at crossing zones
+  ✓ Centrifugal concentration at outer wall (both streams)
+
+WHAT SMILEI WILL NOT CAPTURE:
+  ✗ Hexagonal self-organization (PIC macro-particles too coarse)
+  ✗ Coulomb crystallization (needs Γ > 172, PIC can't resolve)
+  ✗ Long-range ion-ion correlations (PIC noise masks signal)
+  ✗ 7th+ harmonics at concentration (may alias at current timestep)
+  ✗ Lattice phonon coupling (solid-state physics, not plasma)
+  ✗ C_potential effects (not in standard physics models)
+
+WHAT THIS SIMULATION VALIDATES:
+  → Does density compression occur at the shear zone? How much?
+  → What beat frequency emerges from the speed ratio?
+  → Does the EM field show structured interference patterns?
+  → Is there a preferred speed ratio for maximum compression?
+  → Does fusion rate change with counter-rotation vs single-stream?
+  → Where exactly does the concentration zone form?
+
+WHAT WOULD NEED MOLECULAR DYNAMICS (next step if PIC validates):
+  → Hexagonal ordering at the concentration zone
+  → Coupled oscillator behavior in the compressed plasma
+  → Frequency capture mechanism
+  → Coulomb crystal formation under dynamic compression
+
+==========================================================================
+SIMULATION DESIGN
+==========================================================================
+
+Same torus geometry as configs B/C/D (validated, understood):
+  Major radius: 8 cm
+  Minor radius: 1.5 cm
+  Grid: 401 × 101 (circumference × radial)
+  Resolution: 0.5 mm per cell
+  B-field: 0.209 T toroidal
+
+Modifications for dual counter-rotation:
+  - Two deuterium species with opposite initial momenta
+  - Species 1: momentum_x = +v₁ (clockwise around torus)
+  - Species 2: momentum_x = -v₂ (counterclockwise)
+  - Equal density: each at n_actual/2 (total density unchanged)
+  - Equal temperature: both at 0.003 normalized (room temp ions)
+
+  Antenna: same ECR drive at inner wall (unchanged)
+  Duration: 400 ns (same as validated configs)
+  Diagnostics: same as configs B/C/D (scalars, fields, tracking, binning)
+
+Additional diagnostics for dual torus:
+  - Track particles from BOTH species (separate trajectories)
+  - Density binning by species (see where each stream concentrates)
+  - Probes at multiple radial positions (not just circumference)
+  - High-frequency field output (capture harmonics above ECR)
+
+==========================================================================
+TEST MATRIX
+==========================================================================
+
+Config E: v₁ = v₂ (equal counter-rotation, symmetric shear — BASELINE)
+Config F: v₁ = 1.618 × v₂ (golden ratio)
+Config G: v₁ = 1.707 × v₂ (4D ratio)
+
+All three: same total energy, same density, same geometry.
+Variable: speed ratio only.
+
+Comparison targets:
+  - Configs B/C/D (single stream, validated) as reference
+  - Config E vs B: does counter-rotation change fusion rate?
+  - Config F vs E: does golden ratio speed ratio enhance compression?
+  - Config G vs F: does 4D ratio produce different beat pattern?
+
+==========================================================================
+PREDICTED OBSERVATIONS
+==========================================================================
+
+P1: SHEAR ZONE DENSITY SPIKE
+  Counter-rotating streams should create density compression at the
+  shear interface. Prediction: >100× density at the crossing zone
+  (additive with centrifugal 80× → potentially >200× total).
+  Smilei CAN verify this.
+
+P2: BEAT FREQUENCY IN EM FIELD
+  The two streams at different speeds produce different Doppler-shifted
+  frequencies. The EM field at the crossing zone should show a beat
+  pattern at f_beat = |f₁ - f₂|. Measurable in probe data.
+  Smilei CAN verify this.
+
+P3: KH INSTABILITY STRUCTURE
+  At sufficient shear velocity, Kelvin-Helmholtz rolls should develop.
+  These appear as periodic density structures along the shear interface.
+  Smilei CAN show these (if resolution is sufficient).
+
+P4: FUSION RATE CHANGE
+  Counter-rotating streams have higher relative velocity at crossing.
+  This increases collision energy → potentially higher fusion cross-section.
+  But also decreases confinement time at crossing → less time to fuse.
+  Net effect: unknown. Smilei will determine which dominates.
+
+P5: ASYMMETRIC CONCENTRATION
+  The faster stream has more centrifugal force → concentrates more at
+  outer wall. The slower stream concentrates less. The shear zone is
+  NOT at the midline — it's offset toward the faster stream's side.
+  Smilei CAN show this asymmetry.
+
+==========================================================================
+ENGINEERING NOTES
+==========================================================================
+
+How to create dual counter-rotating streams physically:
+  1. Single torus with TWO injection points on opposite sides
+     Each injects plasma in opposite circumferential directions
+  2. Split torus with Y-junction: one input splits into two paths
+     that reconnect going opposite directions
+  3. Nested tori: inner torus clockwise, outer counterclockwise
+     with shared convergence zone
+
+Option 1 is simplest for simulation. Option 3 maps to the original
+"twin offset tori" concept but with concentric geometry instead of
+45° offset.
+
+For PIC simulation: option 1 (opposite initial momenta in same torus).

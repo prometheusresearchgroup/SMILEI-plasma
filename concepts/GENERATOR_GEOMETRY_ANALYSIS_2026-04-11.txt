@@ -1,0 +1,233 @@
+PLASMA GENERATOR — INTERNAL GEOMETRY ANALYSIS
+===============================================
+Date: 2026-04-11
+Source: Smilei config (smilei_2d_comparison.py) + PIC results + circuit language
+
+==========================================================================
+CURRENT DEVICE GEOMETRY (as simulated in PIC)
+==========================================================================
+
+Physical dimensions:
+  Major radius: 8 cm (R_major = 8 skin depths)
+  Minor radius: 1.5 cm (R_minor = 1.5 skin depths, tube radius)
+  Total device diameter: 20 cm
+  Tube diameter: 3 cm (60 cells at 0.5 mm resolution)
+  Bicone half-angle: 35° (from HPC-027 optimization)
+  Bicone extends from inner torus wall toward axis
+  Convergence zone: ~1 cm sphere at torus center
+
+In circuit language terms:
+  TORUS = ring cavity (CIRCULATE)
+  BICONE = axial focus (OSCILLATE)
+  Structure: CIRCULATE → OSCILLATE → CIRCULATE (plasma loops around)
+
+Grid: 401 × 101 cells (circumferential × radial cross-section)
+  This is a 2D slice: circumference around the torus × tube radius
+
+==========================================================================
+INTERNAL GEOMETRY COMPONENTS (from config file)
+==========================================================================
+
+1. TORUS TUBE (the main containment ring)
+   - Circular cross-section, R_minor = 1.5 cm
+   - Plasma fills this tube uniformly at initialization
+   - Density: 849.7× reference (2.04e+23 m⁻³)
+   - B-field: 0.209 T toroidal (Bz, out of plane in 2D)
+   - Wall: reflective boundary conditions (Silver-Muller for EM)
+
+   Circuit role: CONTAINMENT + CIRCULATION
+   The tube is the track. Plasma circulates around the ring.
+   The tube cross-section is circular — not hexagonal, not pyramidal.
+
+2. BICONE (convergence focus)
+   - Extends from inner torus wall toward the central axis
+   - Half-angle: 35° (HPC-027 optimal for EM concentration)
+   - Length: 70% of inner wall radius (R_major - R_minor = 6.5 cm)
+   - Convergence point: near the torus center
+   - Filled with same plasma density as torus
+
+   Circuit role: OSCILLATE / CASCADE
+   The bicone focuses plasma from the wide torus tube into a point.
+   This is the PYRAMID compression geometry — wide base → narrow apex.
+   35° matches the optimal concentration angle from FDTD data.
+
+3. ANTENNA (EM injection point)
+   - Location: inner torus wall, near bicone entrance
+   - Radius: 0.5 skin depths (~5 mm diameter)
+   - Drives ECR frequency: 5.856 GHz
+   - Amplitude: 1.0 (continuous) or 3.545 (pulsed, energy-normalized)
+   - Profiles: single-mode (diamond) or multi-mode (ECR + 2nd harmonic)
+
+   Circuit role: INPUT SIGNAL
+   This is where frequency enters the system.
+   In diamond mode: single-mode (RESONANT FILTER — the diamond selects)
+   In multi-mode: broadband (the cavity processes whatever enters)
+
+4. UV ELECTRON SOURCE (seed)
+   - Location: bicone tip (convergence zone)
+   - Small population: 10% of plasma density in 5mm sphere
+   - Purpose: provide initial ionization/heating seed
+
+   Circuit role: IGNITION
+   Not part of the sustained circuit — just the starter.
+
+==========================================================================
+WHAT THE PIC DATA SHOWS ABOUT INTERNAL GEOMETRY
+==========================================================================
+
+From the field and density analysis:
+
+1. DENSITY CONCENTRATION AT OUTER WALL
+   Peak deuterium density: 570 (at cell (263, 99))
+   Cell 99 out of 101 = the outermost radial position = OUTER WALL
+   The plasma concentrates at the torus outer wall due to centrifugal effect.
+
+   This is the torus doing what tori do: centrifugal force pushes
+   mass toward the outer wall. The concentration is 54-81× in 400 ns.
+   This happens REGARDLESS of drive mode (all configs show it).
+
+2. CIRCUMFERENTIAL ASYMMETRY
+   Peak density positions differ between configs:
+     B: cell 263/401 (66% around circumference)
+     C: cell 271/401 (68%)
+     D: cell 249/401 (62%)
+
+   The peak MOVES. It's not static. The plasma sloshes around the torus
+   with the dominant mode of the standing wave. Different drive modes
+   create different standing wave patterns → different peak positions.
+
+3. FIELD STANDING WAVES
+   Bz: oscillating (standing wave pattern established)
+   Ex, Ey: standing waves with node/antinode structure
+   20 timestep snapshots show the wave evolving
+
+   The torus acts as a RESONANT CAVITY for EM waves.
+   The standing wave pattern determines where plasma concentrates.
+
+==========================================================================
+CIRCUIT LANGUAGE REINTERPRETATION
+==========================================================================
+
+The device as currently designed is:
+
+Layer 1 (components):
+  Torus tube = CIRCULATE (ring containment)
+  Bicone = OSCILLATE (pyramidal cascade)
+  Antenna = SIGNAL INPUT
+  Plasma = the MEDIUM that carries frequency
+
+Layer 2 (pairs):
+  Torus + Bicone = PULSE-ROUTE
+    Plasma circulates in torus, bicone focuses each pass
+    This is the pair we simulated in PIC
+
+Layer 3 (circuit):
+  This is a SINGLE-PASS circuit currently:
+    Input (antenna) → Torus (circulate) → Bicone (focus) → back to torus
+
+  There is NO CAPTURE ELEMENT in the current design.
+  The frequency circulates and focuses but nothing holds it.
+  The bicone concentrates spatially but the concentrated plasma
+  just flows back into the torus on the next circulation.
+
+==========================================================================
+WHAT'S MISSING: THE CAPTURE ELEMENT
+==========================================================================
+
+The hexagonal cascade concept identified the missing piece:
+
+Current:  CIRCULATE → OSCILLATE → CIRCULATE (loop, no capture)
+Needed:   CIRCULATE → OSCILLATE → CAPTURE → (output)
+
+The capture element should be:
+  - At the bicone convergence point (where concentration is highest)
+  - Hexagonal geometry (captures + passes frequency back and forth)
+  - Material: HCP lattice (Mg, Ti, or MgB2)
+  - Physical form: thin hexagonal plate or mesh at the focal point
+
+The angled reflectors replace the diamond walls:
+  - Instead of diamond filtering the EM (which the PIC showed adds <1%)
+  - Reflective surfaces at angles that reinforce the hex capture mode
+  - 60° angles (matching {6}-fold symmetry of the target)
+  - Creates standing wave pattern at the convergence zone that matches
+    the hexagonal lattice's resonant geometry
+
+==========================================================================
+REFINED DEVICE GEOMETRY
+==========================================================================
+
+Keep from current design:
+  ✓ Torus (major R=8cm, minor R=1.5cm)
+  ✓ Bicone (35° half-angle)
+  ✓ ECR drive at inner wall
+  ✓ Plasma: deuterium at 2.04e23 m⁻³
+
+Modify:
+  ✗ Diamond walls → angled reflectors at 60°
+  + Hexagonal lattice target at convergence point
+  + Reflector geometry tuned to reinforce hex standing wave
+
+New internal geometry:
+  1. Torus tube (unchanged) — circulates plasma
+  2. Bicone (unchanged) — focuses each pass
+  3. Angled reflectors (NEW) — reinforce {6}-fold mode
+  4. Hex lattice at focal point (NEW) — captures cascaded frequency
+  5. ECR antenna (unchanged) — drives plasma circulation
+
+Circuit:
+  CIRCULATE (torus) → OSCILLATE (bicone) → CAPTURE (hex lattice)
+  = CASCADE CAPTURE (8th circuit type)
+
+==========================================================================
+QUESTIONS FOR NEXT SIMULATION
+==========================================================================
+
+1. What does the EM field pattern look like at the bicone convergence?
+   Need: high-resolution field map of the last 2-3 cm of bicone
+   The current 0.5 mm resolution may not be enough for hex capture
+
+2. What standing wave pattern do 60° reflectors create?
+   Need: FDTD simulation of bicone tip with angled reflectors
+   This is a new geometry — not yet in our shape library
+
+3. What material serves as the hex capture element?
+   Options: HCP metal mesh, MgB2 film, graphene stack
+   Each has different hex lattice spacing → different capture frequency
+
+4. Where exactly is the optimal position for the capture element?
+   The PIC shows peak density at the OUTER WALL, not at the bicone tip
+   The capture element might need to be at the outer wall instead
+
+5. Can we run a PIC simulation WITH a solid hex lattice at the focal point?
+   Smilei can model immovable particles → simulate a lattice target
+   This would show what happens when concentrated plasma hits hex geometry
+
+==========================================================================
+THE OUTER WALL OBSERVATION
+==========================================================================
+
+IMPORTANT: The PIC data shows density peaks at the OUTER wall (cell 99/101),
+NOT at the bicone tip. Centrifugal concentration pushes plasma outward.
+
+This means the bicone might not be the primary concentration mechanism
+in the current design. The torus geometry itself concentrates plasma
+at the outer wall through centrifugal force.
+
+If the hex capture element goes at the OUTER WALL instead of the
+bicone tip, it would intercept the naturally concentrated plasma.
+The outer wall of the torus is where the highest density occurs.
+
+Consider: hex-structured outer wall of the torus tube.
+The tube wall itself is the capture element.
+Plasma concentrates there naturally → hits hex geometry →
+coupled oscillation in the hex lattice → frequency capture.
+
+The torus outer wall as a hex lattice:
+  - Not a separate insert — the wall IS the lattice
+  - Plasma pressure pushes ions against the hex structure
+  - The geometry captures the plasma's own oscillation frequency
+  - No bicone needed for this mechanism (bicone adds focusing of EM)
+
+This is a simpler design: hex-lined torus. The plasma circulates,
+concentrates at the outer wall through centrifugal force, and the
+hexagonal wall structure captures the frequency coherently.

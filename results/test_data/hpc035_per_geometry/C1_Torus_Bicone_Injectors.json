@@ -1,0 +1,62 @@
+{
+  "geometry": "C1_Torus_Bicone_Injectors",
+  "group": "Hybrid",
+  "n_probes": 19,
+  "n_interior": 356920,
+  "n_wall": 59692,
+  "grid_N": 128,
+  "steps": 5000,
+  "max_tip_rms": 5.9164328489852815,
+  "mean_non_tip_rms": 0.000869752249771233,
+  "concentration_ratio": 6802.4347,
+  "max_rms": 5.9164328489852815,
+  "mean_rms": 0.9348346820720019,
+  "std_rms": 2.1568978297165295,
+  "resonance_spectrum": [
+    {
+      "frequency": 3029644909.745,
+      "amplitude": 2.05051443
+    }
+  ],
+  "mode_count": 1,
+  "spectral_width": 0.0,
+  "peak_Q_factors": [
+    13.0,
+    13.33,
+    13.0,
+    13.33,
+    13.0,
+    13.33,
+    13.33,
+    20.0,
+    13.33,
+    13.33
+  ],
+  "Q_max": 20.0,
+  "phase_coherence": 0.619198,
+  "total_spectral_density": 198.229377,
+  "merit_figure": 84241.0674,
+  "total_energy_final": 1.4698361971987595e-10,
+  "elapsed_s": 203.6,
+  "per_probe_rms": {
+    "tip_0": 5.91643285,
+    "tip_1": 0.00036525,
+    "tip_2": 5.91582046,
+    "tip_3": 0.00176661,
+    "tip_4": 5.91567668,
+    "tip_5": 0.00049034,
+    "torus_center": 0.002209,
+    "mid_0_1": 0.0006003,
+    "mid_1_2": 0.0006913,
+    "mid_2_3": 0.00165145,
+    "mid_3_4": 0.00177627,
+    "mid_4_5": 0.00079225,
+    "mid_5_0": 0.00069957,
+    "ring_0": 0.00049808,
+    "ring_1": 0.0,
+    "ring_2": 0.00086287,
+    "ring_3": 0.0010651,
+    "ring_4": 0.0,
+    "ring_5": 0.00046058
+  }
+}

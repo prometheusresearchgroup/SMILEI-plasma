@@ -1,0 +1,70 @@
+PIC-001: PARTICLE-IN-CELL SIMULATION OF C5 TOROID
+===========================================================================
+Date: 2026-04-04
+Depends on: HPC-035 (C5 geometry), HPC-036 (excitation data)
+Protocol: [Test Description First]
+
+QUESTION: What is the actual PARTICLE concentration factor at the
+convergence zone of the C5 torus+bicone chain geometry when
+deuterium ions are accelerated by a 30 kV discharge?
+
+The FDTD simulation (HPC-035) showed 80,498x EM field concentration.
+This PIC simulation determines how much of that translates to
+actual particle concentration — the number that determines whether
+this device produces watts, kilowatts, or megawatts of fusion power.
+
+METHOD:
+  1. Set up C5 geometry (torus + 6 bicones + connecting channels)
+  2. Apply 30 kV electrostatic field from center to torus wall
+  3. Create deuterium ions at the central electrode region
+  4. Track ions: acceleration by field, geometric focusing, wall bounces
+  5. Include space charge (ions repel each other)
+  6. Measure: steady-state ion density at convergence zone
+
+PHYSICS:
+  - Ion equation of motion: F = qE + qv×B (Boris pusher)
+  - For electrostatic case: B = 0, F = qE only
+  - Space charge: ions create their own E-field (Poisson equation)
+  - Wall interaction: specular reflection (elastic bounce)
+  - Ion creation: continuous source at central electrode
+  - Loss: ions that slow below threshold are removed (recombined)
+
+GEOMETRY (from HPC-035 C5):
+  - Torus: major_frac=0.4, minor_frac=0.15 of grid
+  - 6 bicones at 35° half-angle, tips pointing inward
+  - Connecting channels between adjacent bicone bases
+  - Convergence zone: sphere at grid center, radius ~N/16
+
+PARAMETERS:
+  Grid: 64³ (PIC needs fewer cells than FDTD, particles carry the physics)
+  Particles: 100,000 deuterium ions
+  Voltage: 30 kV between center and torus wall
+  Ion energy: 30 keV (from the voltage)
+  Time: 10,000 steps (enough for ions to recirculate multiple times)
+  dt: set by CFL for the fastest ion
+
+MEASUREMENTS:
+  - Ion density map (3D histogram of particle positions)
+  - Concentration ratio: peak density / average density
+  - Convergence zone density: mean density within convergence sphere
+  - Recirculation count: how many times does a typical ion pass
+    through the convergence zone?
+  - Wall loss rate: what fraction of ions hit the wall per pass?
+  - Steady-state time: when does the density stabilize?
+  - Space charge effect: how much does self-repulsion reduce concentration?
+
+PREDICTIONS (pre-registered):
+  1. Particle concentration will be LESS than EM concentration (80,498x)
+  2. Concentration will be HIGHER than a simple fusor (which gets ~1x)
+  3. Recirculation will produce multiple passes (10+ per ion lifetime)
+  4. Space charge will be the dominant limiting factor
+  5. The bicone geometry will create directional flow toward convergence
+  6. Conservative estimate: 100-1000x particle concentration
+
+FALSIFICATION:
+  - If concentration < 10x: the geometry doesn't work for particles
+  - If all ions hit walls within 1 pass: recirculation fails
+  - If space charge prevents ANY accumulation: need magnetic assist
+
+OUTPUT: results in fusion_resonant_toroid/test_data/
+  Density map, concentration factor, recirculation statistics

@@ -1,0 +1,430 @@
+{
+  "test": "HPC-037",
+  "title": "Geometric Cascade Amplifier \u2014 Dimensional Staging",
+  "date": "2026-04-04T17:32:39.333720+00:00",
+  "grid_N": 128,
+  "steps": 10000,
+  "device_length_m": 0.3,
+  "bicone_half_angle_deg": 35.0,
+  "n_configs_run": 16,
+  "scaling_laws": [
+    "fibonacci",
+    "golden"
+  ],
+  "geometry_sequences": {
+    "G1": "Diamond->BCC->FCC",
+    "G3": "All-BCC",
+    "G4": "All-Diamond"
+  },
+  "results_ranked_by_cascade_gain": [
+    {
+      "config": "G_G1_J1_N4",
+      "cascade_gain": 2e-07,
+      "stage_gains": [
+        1.0,
+        1.324607,
+        1.769283,
+        1861.610689
+      ],
+      "inter_stage_coherence": 0.022408,
+      "stage_merits": [
+        0.0,
+        48.9764,
+        6.9501,
+        10.3756
+      ],
+      "overflow_fraction": [
+        0.0019,
+        0.007,
+        0.0036
+      ],
+      "stage_fundamentals_Hz": [
+        0.0,
+        167956441.9461,
+        111970961.2974,
+        83978220.973
+      ],
+      "elapsed_s": 420.1
+    },
+    {
+      "config": "F_G1_J1_N4",
+      "cascade_gain": 4e-08,
+      "stage_gains": [
+        1.0,
+        0.803959,
+        0.897767,
+        206.813298
+      ],
+      "inter_stage_coherence": -0.059852,
+      "stage_merits": [
+        0.0,
+        31.3602,
+        0.0,
+        9.3168
+      ],
+      "overflow_fraction": [
+        0.0012,
+        0.0105,
+        0.0021
+      ],
+      "stage_fundamentals_Hz": [
+        0.0,
+        83978220.973,
+        83978220.973,
+        111970961.2974
+      ],
+      "elapsed_s": 410.1
+    },
+    {
+      "config": "F_G1_J1",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        1.290834,
+        1.638889
+      ],
+      "inter_stage_coherence": 0.111175,
+      "stage_merits": [
+        10190.384,
+        18.6466,
+        25.497
+      ],
+      "overflow_fraction": [
+        0.0014,
+        0.011
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        3331136098.5971,
+        83978220.973
+      ],
+      "elapsed_s": 418.6
+    },
+    {
+      "config": "F_G1_J3",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        1.552376,
+        1.581891
+      ],
+      "inter_stage_coherence": -0.021291,
+      "stage_merits": [
+        7657.0935,
+        19.7127,
+        34.0766
+      ],
+      "overflow_fraction": [
+        0.0013,
+        0.0065
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        3331136098.5971,
+        3331136098.5971
+      ],
+      "elapsed_s": 416.2
+    },
+    {
+      "config": "F_G3_J1",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        0.82127,
+        1.788631
+      ],
+      "inter_stage_coherence": 0.300319,
+      "stage_merits": [
+        10185.4429,
+        14.3339,
+        18.935
+      ],
+      "overflow_fraction": [
+        0.001,
+        0.009
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        3303143358.2728,
+        111970961.2974
+      ],
+      "elapsed_s": 420.6
+    },
+    {
+      "config": "F_G3_J3",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        1.176965,
+        1.536636
+      ],
+      "inter_stage_coherence": 0.093055,
+      "stage_merits": [
+        7775.927,
+        15.2277,
+        19.3827
+      ],
+      "overflow_fraction": [
+        0.001,
+        0.0086
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        3331136098.5971,
+        3303143358.2728
+      ],
+      "elapsed_s": 425.0
+    },
+    {
+      "config": "F_G4_J1",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        0.955753,
+        2.998107
+      ],
+      "inter_stage_coherence": -0.043755,
+      "stage_merits": [
+        8574.4725,
+        13.0934,
+        35.1061
+      ],
+      "overflow_fraction": [
+        0.002,
+        0.0045
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        3331136098.5971,
+        83978220.973
+      ],
+      "elapsed_s": 411.5
+    },
+    {
+      "config": "F_G4_J3",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        1.101768,
+        3.800208
+      ],
+      "inter_stage_coherence": -0.10064,
+      "stage_merits": [
+        6303.1753,
+        10.5189,
+        23.8525
+      ],
+      "overflow_fraction": [
+        0.0013,
+        0.0039
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        83978220.973,
+        3331136098.5971
+      ],
+      "elapsed_s": 411.2
+    },
+    {
+      "config": "G_G1_J1",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        0.715155,
+        1.446411
+      ],
+      "inter_stage_coherence": 0.172556,
+      "stage_merits": [
+        5939.3886,
+        10.4128,
+        18.4685
+      ],
+      "overflow_fraction": [
+        0.0023,
+        0.0057
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        83978220.973,
+        83978220.973
+      ],
+      "elapsed_s": 411.4
+    },
+    {
+      "config": "G_G1_J3",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        0.866143,
+        1.928357
+      ],
+      "inter_stage_coherence": 0.086013,
+      "stage_merits": [
+        4794.2374,
+        11.4605,
+        15.9624
+      ],
+      "overflow_fraction": [
+        0.0029,
+        0.0046
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        3415114319.5701,
+        3331136098.5971
+      ],
+      "elapsed_s": 412.8
+    },
+    {
+      "config": "G_G3_J1",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        0.550119,
+        1.50642
+      ],
+      "inter_stage_coherence": 0.139573,
+      "stage_merits": [
+        5557.48,
+        17.421,
+        26.8153
+      ],
+      "overflow_fraction": [
+        0.0025,
+        0.0062
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        83978220.973,
+        3499092540.5432
+      ],
+      "elapsed_s": 419.1
+    },
+    {
+      "config": "G_G3_J3",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        1.01776,
+        1.61301
+      ],
+      "inter_stage_coherence": 0.007736,
+      "stage_merits": [
+        5086.0761,
+        9.6737,
+        18.4804
+      ],
+      "overflow_fraction": [
+        0.002,
+        0.0107
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        3415114319.5701,
+        3331136098.5971
+      ],
+      "elapsed_s": 423.2
+    },
+    {
+      "config": "G_G4_J1",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        1.276201,
+        4.650925
+      ],
+      "inter_stage_coherence": 0.150498,
+      "stage_merits": [
+        5528.8466,
+        15.5297,
+        30.4761
+      ],
+      "overflow_fraction": [
+        0.0013,
+        0.0049
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        3443107059.8945,
+        3443107059.8945
+      ],
+      "elapsed_s": 417.5
+    },
+    {
+      "config": "G_G4_J3",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        1.571688,
+        5.993515
+      ],
+      "inter_stage_coherence": 0.080024,
+      "stage_merits": [
+        4517.0904,
+        13.935,
+        32.7791
+      ],
+      "overflow_fraction": [
+        0.0012,
+        0.0052
+      ],
+      "stage_fundamentals_Hz": [
+        55985480.6487,
+        83978220.973,
+        3443107059.8945
+      ],
+      "elapsed_s": 411.4
+    },
+    {
+      "config": "F_G1_J1_N2",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        0.997745
+      ],
+      "inter_stage_coherence": -0.062327,
+      "stage_merits": [
+        56791.4671,
+        0.0
+      ],
+      "overflow_fraction": [
+        0.0038
+      ],
+      "stage_fundamentals_Hz": [
+        1987484563.0285,
+        1959491822.7042
+      ],
+      "elapsed_s": 413.4
+    },
+    {
+      "config": "G_G1_J1_N2",
+      "cascade_gain": 0.0,
+      "stage_gains": [
+        1.0,
+        1.085467
+      ],
+      "inter_stage_coherence": -0.144008,
+      "stage_merits": [
+        45663.292,
+        0.0
+      ],
+      "overflow_fraction": [
+        0.0062
+      ],
+      "stage_fundamentals_Hz": [
+        1987484563.0285,
+        2043470043.6772
+      ],
+      "elapsed_s": 411.8
+    }
+  ],
+  "predictions": {
+    "P1_fibonacci_golden_beat_others": "NOT DIRECTLY TESTED",
+    "P2_mixed_archetype_wins": false,
+    "P3_bicone_beats_channel": false,
+    "P4_exponential_staging": null,
+    "P5_overflow_near_29pct": false,
+    "P6_frequency_decreases": null,
+    "P7_frequency_downshift": null
+  }
+}

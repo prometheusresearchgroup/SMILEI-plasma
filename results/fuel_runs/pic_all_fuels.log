@@ -1,0 +1,20 @@
+=== PIC-001 MULTI-FUEL RUN ===
+Grid: 96³, Steps: 20000, Particles: 200000
+
+Setting up ARGON run...
+Setting up PROTON (p-B11) run...
+
+Waiting for deuterium run to finish...
+Deuterium run complete.
+
+=== STARTING ARGON RUN ===
+Argon run complete.
+
+=== STARTING PROTON (p-B11) RUN ===
+Proton run complete.
+
+=== ALL RUNS COMPLETE ===
+Results in:
+  Deuterium: /root/pic_results/ (or default output)
+  Argon: /root/pic_results_argon/
+  Proton: /root/pic_results_proton/

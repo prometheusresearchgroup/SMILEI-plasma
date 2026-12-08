@@ -1,0 +1,46 @@
+================================================================================
+  HPC-038 OBSERVATION — RESOLUTION-DEPENDENT FINDING
+  Date: 2026-04-05
+  Status: OBSERVATION, NOT CONCLUSION
+================================================================================
+
+OBSERVATION:
+  At 128³ grid resolution, all 78 elements tested show the same
+  2 spectral peaks (23.8 and 46.7 × 10¹⁵ Hz). Zero hidden modes
+  detected. The merit varies by archetype but the spectral content
+  is identical across all elements.
+
+  This SUGGESTS the total lattice geometry is the dominant resonant
+  structure, with internal void geometry contributing through bulk
+  modification (merit differences) rather than independent sub-modes.
+
+WHAT THIS DOES NOT CONFIRM:
+  - That internal voids have NO independent modes (they may exist
+    below our resolution threshold)
+  - That higher resolution wouldn't reveal distinct void signatures
+  - That the three-view reading's void component is irrelevant
+
+WHAT IS NEEDED TO CONFIRM OR DENY:
+  1. Run the same test at 256³ (2x resolution per axis, 8x compute)
+     If the same 2 peaks appear: stronger evidence for bulk dominance.
+     If NEW peaks appear: the voids DO have independent modes.
+
+  2. Run at 512³ for a subset of key elements (C, Fe, Cu, Ge)
+     This would resolve individual tetrahedral vs octahedral voids.
+
+  3. Run a SINGLE-CELL simulation (one unit cell, very high resolution)
+     If a single BCC cell at 64³ shows different modes than a single
+     FCC cell at 64³: the void geometry DOES matter at fine scale.
+
+CURRENT STATUS:
+  At 128³: bulk geometry dominates. Archetype merit differences
+  ARE detectable (Diamond 42.7, BCC 55.0, FCC 56.1, HCP 56.8).
+  These merit differences come from the void structure's collective
+  effect on the bulk — surface area, damping, energy distribution.
+
+  Whether individual voids produce their own resonant modes is
+  UNKNOWN at this resolution. The data does not confirm or deny.
+
+  DO NOT CONCLUDE. OBSERVE AND NOTE. TEST DEEPER WHEN READY.
+
+================================================================================

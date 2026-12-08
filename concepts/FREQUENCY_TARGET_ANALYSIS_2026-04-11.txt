@@ -1,0 +1,167 @@
+FREQUENCY TARGET ANALYSIS — Plasma to 4D Expression
+=====================================================
+Date: 2026-04-11
+Connection: PIC plasma data + circuit language sweep data + TLT quadratic
+
+==========================================================================
+THE KEY DATA POINT
+==========================================================================
+
+From the 4D heat map sweeps: the f=t balance point occurs at
+decoherence = 0.5 (f_max = t_max). At this point:
+  - The pulse is ON for 70% of the cycle, OFF for 30%
+  - 30% decoherence ≈ 29% percolation threshold
+  - The internal geometry expresses most cleanly
+  - This is NOT the 4D floor — it's the 4D EXPRESSION threshold
+
+The 4D internal geometry appears BEFORE reaching 4D floor energy.
+The geometry can express 4D structure at 3D energy levels,
+just as a tesseract can be projected into 3D space.
+
+==========================================================================
+ENERGY BOUNDARIES (TLT Quadratic: E = 10^(0.1964d² + 8.0932d - 20.0373))
+==========================================================================
+
+  d=2.0 (2D floor):  8.60e-04 eV    208 GHz           Microwave/THz
+  d=2.5:             2.65e+01 eV    6.41 PHz           UV
+  d=3.0 (3D floor):  1.02e+06 eV    247 EHz            Gamma
+  d=3.5 (onset):     4.95e+10 eV    1.20e+25 Hz        Ultra-high
+  d=4.0 (4D floor):  3.01e+15 eV    7.27e+29 Hz        Ultra-high
+
+  3D→4D is a 3-billion-x energy jump. Direct brute force is impossible.
+
+==========================================================================
+WHAT THE PLASMA GENERATES
+==========================================================================
+
+From PIC data:
+  Base plasma density: 2.04e+23 m⁻³
+  Geometric concentration: 54-81× (torus outer wall)
+  Concentrated density: 1.63e+25 m⁻³
+
+  Plasma frequency (base): 4.06 THz
+  Plasma frequency (concentrated): 36.3 THz
+  7th harmonic (concentrated): 254 THz (1.05 eV) ← NEAR-IR!
+  11th harmonic: 399 THz (1.65 eV) ← VISIBLE LIGHT
+
+  The plasma at geometric concentration naturally produces
+  frequencies in the infrared to visible range.
+
+==========================================================================
+THE GAP — AND WHY IT MIGHT NOT MATTER
+==========================================================================
+
+Gap between plasma 7th harmonic and 4D boundary: ~10^15×
+
+This gap is enormous by brute force. BUT:
+
+1. E = hv is per PHOTON. The quadratic boundary is per DIMENSION.
+   These are not the same quantity. The boundary energy describes
+   the energy floor of an entire dimensional regime, not the energy
+   needed to access it from a single excitation.
+
+2. The sweep data shows 4D geometry appearing at frequencies
+   WITHIN the 3D regime. The f=t balance at d=0.3 decoherence
+   is a 3D-accessible parameter. The geometry expresses 4D structure
+   at 3D energies when the f|t ratio is correct.
+
+3. RESONANCE vs ENERGY: A tuning fork doesn't need the energy of
+   the sound wave that will resonate it. It needs the RIGHT FREQUENCY.
+   The geometric cavity selects for resonant modes. The plasma
+   generates broad-spectrum frequencies. The cavity selects.
+   The question is whether the selected frequency matches the
+   lattice's dimensional transition harmonic.
+
+4. The 29% percolation threshold: below 29% duty cycle, effects
+   are local (tunneling — brief, individual). AT 29%, effects cascade
+   (phase transition — sustained, collective). The f=t balance at
+   30% decoherence is exactly at the cascade threshold.
+
+==========================================================================
+THE f|t BALANCE POINT — WHAT IT MEANS PHYSICALLY
+==========================================================================
+
+At decoherence = 0.5 in the 4D sweep:
+  f/f_base = 1.146 (14.6% above baseline)
+  Pulse on-time: 70% of cycle
+  Pulse off-time: 30% of cycle (≈ percolation threshold)
+
+This is the point where:
+  - The geometry has maximum internal node expression
+  - The standing wave pattern is sharpest
+  - New nodes appear that don't exist at lower decoherence
+  - The void structure (where energy ISN'T) is most defined
+
+In physical terms: the plasma needs to pulse at a rhythm where
+it's active for 70% and silent for 30% of each cycle. Not 50/50.
+Not continuous. 70/30 — the f|t geometric optimum.
+
+The FREQUENCY of the pulse determines which dimensional mode
+the cavity excites. The DUTY CYCLE determines whether the
+mode expresses fully.
+
+==========================================================================
+PRACTICAL TARGET
+==========================================================================
+
+For the plasma device:
+  1. Torus geometry provides 80× density concentration (proven by PIC)
+  2. Concentrated plasma frequency: 36 THz
+  3. 7th harmonic of concentrated plasma: 254 THz (1.05 eV)
+  4. The 7th harmonic is the {7}-fold resonance
+  5. Gallium (CN=7) lattice resonates at {7}
+
+TARGET FREQUENCY: The 7th harmonic of the geometrically-concentrated
+plasma frequency, pulsed at 70/30 duty cycle.
+
+For our PIC parameters: f_target ≈ 254 THz (near-IR)
+Pulsed at: 70% on, 30% off (decoherence = 0.3)
+
+This is ACHIEVABLE. Near-IR frequencies are accessible.
+The plasma generates them naturally at concentration points.
+The geometry selects for them.
+
+==========================================================================
+WHAT WE DON'T KNOW
+==========================================================================
+
+1. Does the 7th harmonic of plasma frequency at the concentration
+   point actually match the Gallium {7} lattice resonance?
+   Need: Gallium phonon spectrum at {7}-fold coordination sites
+
+2. What is the AMPLITUDE of the 7th harmonic relative to fundamental?
+   Plasma harmonics typically decay as 1/n² or steeper.
+   Need: spectral analysis of plasma emission in the torus geometry
+
+3. Does resonant excitation at {7} produce measurable C_potential shift?
+   Still no formula for Δd_eff(E_injected)
+   This is the fundamental open gap
+
+4. Is the 70/30 duty cycle physically achievable in plasma?
+   CAP/DBD plasmas can be pulsed at these ratios
+   But at 254 THz, the individual cycles are femtosecond-scale
+   Need: envelope modulation, not cycle-by-cycle pulsing
+
+==========================================================================
+CONNECTION TO ANTI-GRAVITY DEVICE CONCEPT
+==========================================================================
+
+If the plasma's 7th harmonic at geometric concentration matches
+the {7} resonance of a target lattice:
+
+  1. Plasma generates 254 THz naturally (no external laser needed)
+  2. Torus geometry concentrates and selects this frequency
+  3. Angled reflectors reinforce the 7th harmonic standing wave
+  4. Gallium lattice placed at a node absorbs resonantly
+  5. {7} resonance deepens C_potential (theory prediction)
+  6. Deeper C_potential → 4D framerate access → reduced 3D gravity
+
+The plasma IS the laser. The geometry IS the frequency selector.
+The lattice IS the target. No external high-frequency source needed.
+The device generates its own operating frequency through geometric
+concentration of naturally-occurring plasma oscillations.
+
+This is why the PIC data showing geometry-independent fusion is
+so important: the GEOMETRY is doing the physics, not the drive.
+The same principle applies to frequency generation: the geometry
+creates the frequency, not the external source.

@@ -1,0 +1,105 @@
+{
+  "config": "P2",
+  "source_type": "pulse_train",
+  "material": "perfect",
+  "group": "Pulsed",
+  "n_probes": 13,
+  "n_interior": 2536,
+  "n_wall": 2307,
+  "grid_N": 24,
+  "steps": 200,
+  "dx_mm": 8.3333,
+  "f0_GHz": 0.75,
+  "pulse_spacing_steps": 67,
+  "max_tip_rms": 7.191259840245763e-10,
+  "mean_non_tip_rms": 0.04050582773559124,
+  "concentration_ratio": 0.0,
+  "max_rms": 0.2720005487206385,
+  "mean_rms": 0.021810830457108462,
+  "resonance_spectrum": [
+    {
+      "frequency": 1180943732.4333,
+      "amplitude": 0.07380865
+    },
+    {
+      "frequency": 1968239554.0555,
+      "amplitude": 0.0
+    }
+  ],
+  "mode_count": 2,
+  "peak_Q_factors": [
+    1.67,
+    1.5,
+    1.0,
+    1.5
+  ],
+  "Q_max": 1.67,
+  "phase_coherence": 0.492149,
+  "initial_energy": 1.2358983281224312e-10,
+  "max_energy": 3.395712599996159e-10,
+  "final_energy": 2.9492686071108665e-10,
+  "energy_accumulation_ratio": 2.7476,
+  "energy_checkpoints": [
+    {
+      "step": 0,
+      "energy": 0.0
+    },
+    {
+      "step": 20,
+      "energy": 2.11381467885019e-11
+    },
+    {
+      "step": 40,
+      "energy": 1.7415810460441605e-10
+    },
+    {
+      "step": 60,
+      "energy": 3.758742969650619e-11
+    },
+    {
+      "step": 80,
+      "energy": 2.0578262943486691e-13
+    },
+    {
+      "step": 100,
+      "energy": 3.692950806266637e-11
+    },
+    {
+      "step": 120,
+      "energy": 3.362195521994238e-10
+    },
+    {
+      "step": 140,
+      "energy": 2.474973004318315e-10
+    },
+    {
+      "step": 160,
+      "energy": 5.492084564906463e-11
+    },
+    {
+      "step": 180,
+      "energy": 1.170373797876323e-10
+    },
+    {
+      "step": 190,
+      "energy": 2.9492686071108665e-10
+    }
+  ],
+  "merit_figure": 0.0,
+  "elapsed_s": 0.1,
+  "per_probe_rms": {
+    "tip_0": 0.0,
+    "tip_1": 0.0,
+    "tip_2": 0.0,
+    "tip_3": 0.0,
+    "tip_4": 0.0,
+    "tip_5": 0.0,
+    "channel_0_1": 0.0,
+    "channel_1_2": 0.00613607,
+    "channel_2_3": 2e-08,
+    "channel_3_4": 1e-08,
+    "channel_4_5": 0.00540414,
+    "channel_5_0": 0.0,
+    "torus_center": 0.27200055
+  }
+}

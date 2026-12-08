@@ -1,0 +1,302 @@
+================================================================================
+  SMILEI 3D PROOF-OF-CONCEPT — TEST DESCRIPTION
+  C5 Toroid Fusion Resonant Device — Full 3D PIC Simulation
+  Date: 2026-04-05
+  Status: PRE-REGISTERED PREDICTIONS — OUTCOME AGNOSTIC
+================================================================================
+
+TEST ID: SMILEI-3D-POC-001
+
+PURPOSE:
+  Determine whether the C5 toroid geometry concentrates and heats ions
+  in full 3D particle-in-cell simulation with self-consistent fields,
+  collisions, and realistic device parameters. This is the go/no-go
+  gate for physical prototype construction.
+
+  The 2D Smilei v2 showed:
+    - 11x radial ion concentration
+    - 87x ion heating (27 keV effective temperature)
+    - 40% EM→ion transfer efficiency
+    - Perfect particle conservation
+
+  KNOWN GOTCHA: 2D→3D reduction factor is ~2.26x from prior HPC work
+  (dimensional spreading: 4π vs 2π solid angle). Results from 2D are
+  expected to be HIGHER than 3D equivalents.
+
+
+================================================================================
+  DEVICE UNDER TEST
+================================================================================
+
+  C5 Toroid:
+    Major radius: 8 cm
+    Minor radius (tube): 1.5 cm
+    6 bicone concentrators at 60° intervals, 35° half-angle
+    Connecting channels between adjacent bicones
+    Convergence zone: free-space sphere at geometric center (~1 cm radius)
+
+  Diamond Walls:
+    Diamond-like carbon interior coating (DLC via PECVD)
+    Dielectric constant: ε_r = 5.7
+    Single eigenvalue frequency filter (HPC-036: 0.942 coherence)
+    Only the resonant mode persists — everything else reflects back
+
+  Magnets:
+    NdFeB permanent magnets along torus tube
+    Field: 0.209 T toroidal (ECR-matched to tube TE11 mode at 5.86 GHz)
+    Purpose: CONSTRUCTIVE — set B so electron cyclotron frequency
+    matches the tube's natural waveguide mode. Geometry sets the
+    field strength. The geometry confines without magnets.
+
+  EM Drive:
+    Pulsed antenna at 5.86 GHz (tube TE11 = ECR frequency at 0.209 T)
+    Pulse timing follows f|t: ON during convergence crossing (~15 ns),
+    OFF during ion transit (~180 ns). ~8% duty cycle.
+    No static DC high voltage. EM pulses do the acceleration.
+    ECR heats electrons → collisions transfer to ions → geometry concentrates.
+
+  UV Electron Source:
+    UV LEDs illuminate tungsten bicone tips
+    Photoelectric emission generates electrons AT the tip surfaces
+    Electrons flow inward toward convergence zone
+    Density: 10% of main plasma density at tip positions
+    Temperature: 0.1 eV (cool photoelectrons)
+    Purpose: neutralize positive space charge buildup at convergence
+
+  Fill Gas:
+    Deuterium at 2.4×10²⁰ m⁻³ (~1 Pa, 300K)
+
+  Collisions:
+    Coulomb: D+-D+, D+-e-, e--e-, D+-UV, e--UV
+    Coulomb log: 10
+
+
+================================================================================
+  SIMULATION SPECIFICATIONS
+================================================================================
+
+  Code: Smilei (PIC, electromagnetic, relativistic)
+  Geometry: 3Dcartesian
+
+  Domain: 20 × 20 × 6 skin depths
+    (covers full torus in x-y plane, tube cross-section in z)
+    skin depth = c/ω_pe = 1.083 cm at n₀ = 2.4×10²⁰ m⁻³
+
+  Grid: 200 × 200 × 60 cells (2.4M cells)
+    Resolution: dx = dy = dz = 0.10 skin depths
+    (~1.08 mm per cell — resolves tube diameter into ~28 cells)
+
+  Timestep: CFL-limited, dt = 0.95 × dx / √3 ≈ 0.0549
+  Steps: ~9,100 (t_sim = 500 normalized = 18 ns physical)
+
+  Particles: 8 per cell per species, 3 species
+    ~8.6M particles total (15% fill fraction for torus volume in 3D)
+
+  Boundary conditions: Silver-Muller (absorbing EM at domain edge)
+
+  Estimated runtime: ~87 hours (~3.6 days) on 8-core Hetzner
+  Intermediate saves: every 5% of simulation time
+
+
+================================================================================
+  SPECIES
+================================================================================
+
+  1. Deuterium ions (D+)
+     Mass: 2 × 1836.15 m_e
+     Charge: +1
+     Initial: thermal at 0.025 eV (room temperature)
+     Distribution: fills torus tube + bicone channels
+     Boundary: reflective (contained by geometry)
+
+  2. Bulk electrons (e-)
+     Mass: 1 m_e
+     Charge: -1
+     Initial: thermal at 2 eV (pre-ionized)
+     Distribution: same as D+ (charge neutral)
+     Boundary: reflective
+
+  3. UV photoelectrons
+     Mass: 1 m_e
+     Charge: -1
+     Initial: thermal at 0.1 eV (photoelectric)
+     Distribution: convergence zone only (r < 1.5 skin depths)
+     Density: 10% of main plasma
+     Boundary: reflective
+
+
+================================================================================
+  DIAGNOSTICS (what we measure)
+================================================================================
+
+  1. Scalar quantities every 1% of simulation:
+     - Total EM field energy
+     - Kinetic energy per species
+     - Particle count per species
+     → Shows energy flow and conservation
+
+  2. 3D field snapshots every 5% of simulation:
+     - Bx, By, Bz, Ex, Ey, Ez
+     - Rho (charge density) per species
+     - Current density J per species
+     → Shows spatial structure of fields and plasma
+
+  3. Radial probe (line through center):
+     Every 2% of simulation
+     Along x-axis at y=center, z=center
+     Fields: Rho_deuterium, Rho_electron, |E|, |B|
+     → Shows concentration profile
+
+  4. Midplane probe (2D slice at z=center):
+     Every 5% of simulation
+     Full x-y plane at z = Lz/2
+     Fields: Rho_deuterium, Rho_electron
+     → Shows torus density structure and bicone focusing
+
+  5. Ion energy spectrum:
+     Every 10% of simulation
+     All deuterium ions, binned by kinetic energy
+     200 bins from 0 to 0.2 normalized (~1.6 MeV)
+     → Shows heating and thermalization
+
+  6. Tracked particles:
+     100 deuterium ions, every 0.2% of simulation
+     Position (x,y,z) and momentum (px,py,pz)
+     → Shows individual trajectories through geometry
+
+  7. Convergence zone monitor:
+     Energy spectrum of ions within r < 1 skin depth of center
+     → Shows energy at the point that matters for fusion
+
+
+================================================================================
+  PRE-REGISTERED PREDICTIONS
+================================================================================
+
+  Based on 2D results and known 2D→3D reduction factors.
+  These are PREDICTIONS, not pass/fail criteria.
+  The data shows what it shows.
+
+  P1. ION CONCENTRATION AT CONVERGENCE
+      2D result: 11x
+      2D→3D reduction: ~2.26x
+      Predicted 3D: 4-6x (without pulsing)
+      Predicted 3D: 8-15x (with pulsing, if implemented)
+      OBSERVATION: any concentration >1x confirms geometry works in 3D
+
+  P2. ION HEATING
+      2D result: 87x (27 keV effective)
+      Predicted 3D: 30-50x (10-15 keV effective)
+      With collisions (new): may increase (electron screening assists)
+                             OR decrease (collisional thermalization spreads energy)
+      OBSERVATION: any ion heating above D-D threshold (10 keV) is significant
+
+  P3. EM→ION TRANSFER EFFICIENCY
+      2D result: 40.4%
+      Predicted 3D: 25-40% (wider solid angle reduces coupling)
+      OBSERVATION: >20% is efficient. <10% suggests geometry doesn't couple well in 3D.
+
+  P4. ENERGY CONSERVATION
+      2D result: 47.8% (poor — no collisions, Silver-Muller boundaries)
+      Predicted 3D: 50-70% (collisions redistribute but conserve;
+                    Silver-Muller absorbs escaping EM)
+      OBSERVATION: if <40%, check boundary losses. If >90%, good physics.
+
+  P5. PARTICLE CONFINEMENT
+      2D result: 100% (reflective boundaries)
+      Predicted 3D: 95-100% (reflective boundaries, but 3D escape paths exist)
+      OBSERVATION: if <90%, geometry is leaking in a 3D-specific way
+
+  P6. MAGNETIC FIELD RESPONSE
+      2D result: Bz collapsed to 6.2% (diamagnetic expulsion)
+      Predicted 3D: partial diamagnetic response, less extreme (3D spreading)
+      OBSERVATION: any diamagnetic response confirms plasma-field interaction
+
+  P7. ION ENERGY DISTRIBUTION THERMALIZATION
+      2D result: thermalized (spread 0.27, centered at bin 42.8/100)
+      Predicted 3D: similar or wider distribution (more degrees of freedom)
+      With collisions: faster thermalization expected
+      OBSERVATION: Maxwellian-like distribution = real plasma behavior
+
+
+================================================================================
+  KNOWN LIMITATIONS AND CAVEATS
+================================================================================
+
+  1. NO NUCLEAR REACTIONS: Smilei does not natively track D-D fusion events.
+     Fusion rate must be post-processed from ion energy distribution at
+     convergence zone using known D-D cross sections.
+
+  2. CARTESIAN GRID FOR TOROIDAL GEOMETRY: The torus is defined as a density
+     function on a Cartesian grid. Curved surfaces are staircase-approximated.
+     This reduces accuracy at surfaces but is adequate for bulk behavior.
+
+  3. PARTICLE COUNT: 8 particles/cell/species is modest. Statistical noise
+     may affect fine structure. However, bulk behavior (concentration,
+     heating, transfer) is well-resolved at this count.
+
+  4. BOUNDARY EFFECTS: Silver-Muller absorbs EM at domain edge. Any EM
+     that reaches the boundary is lost. This is physical for an open device
+     but reduces total energy conservation.
+
+  5. TIME SCALE: 500 normalized units = ~18 ns physical time. This captures
+     many ion transit times through the torus (~10-50 transits depending on
+     energy). Long-term stability (microseconds+) is not tested.
+
+  6. PULSED MODE: If pulsed injection is implemented, the total energy
+     input MUST be normalized against continuous mode for fair comparison.
+     PROTOCOL: Energy Normalization Gate applies.
+
+
+================================================================================
+  SUCCESS INTERPRETATION (outcome agnostic)
+================================================================================
+
+  There is no pass/fail. The data answers:
+
+  Q1: Does the C5 geometry concentrate ions in 3D?
+      Answer: concentration factor at convergence vs torus background.
+
+  Q2: Does it heat ions to fusion-relevant energies?
+      Answer: ion energy distribution at convergence zone.
+
+  Q3: Does 3D break the 2D result?
+      Answer: compare P1-P7 predictions to actual.
+
+  Q4: Do the magnets add value over geometry alone?
+      Answer: requires Config 1 vs Config 3 comparison (future run).
+
+  Q5: Is the device worth building?
+      Answer: if Q1 + Q2 both show positive results, physical prototype
+      is justified. The specific numbers determine the design parameters.
+
+  IF the geometry fails in 3D (concentration <1x, no heating):
+    The result is still valuable — it identifies the 2D→3D failure mode
+    and contributes to understanding geometric confinement limits.
+    Document what failed and why. Null results are results.
+
+  IF the geometry works in 3D:
+    The specific concentration factor and ion energy determine:
+    - Optimal operating parameters for prototype
+    - Expected neutron output (post-processed)
+    - Whether the device is competitive with existing neutron generators
+    - Patent claims that can be supported by simulation data
+
+
+================================================================================
+  DATA PRESERVATION
+================================================================================
+
+  All output files will be:
+  1. Stored on Hetzner during the run
+  2. Pulled to local: project_prometheus/fusion_resonant_toroid/smilei_3d_results/
+  3. Committed to git with this test description
+  4. Analysis scripts preserved alongside results
+  5. Raw data retained — no post-hoc filtering
+
+  The test description is written BEFORE the simulation code.
+  Predictions are pre-registered BEFORE running.
+  The code will be committed separately.
+
+
+================================================================================

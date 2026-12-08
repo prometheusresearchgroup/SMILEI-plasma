@@ -1,0 +1,62 @@
+{
+  "geometry": "R2_Plain_24Cell",
+  "group": "Reference",
+  "n_probes": 15,
+  "n_interior": 169332,
+  "n_wall": 28008,
+  "grid_N": 128,
+  "steps": 5000,
+  "max_tip_rms": 0.009612155201771524,
+  "mean_non_tip_rms": 0.0006587457411761087,
+  "concentration_ratio": 14.5916,
+  "max_rms": 0.009612155201771524,
+  "mean_rms": 0.0006587457411761087,
+  "std_rms": 0.0023929362292998695,
+  "resonance_spectrum": [
+    {
+      "frequency": 2977409652.6804,
+      "amplitude": 0.00336352
+    },
+    {
+      "frequency": 6031163142.609,
+      "amplitude": 3.44e-06
+    }
+  ],
+  "mode_count": 2,
+  "spectral_width": 3053753489.9286,
+  "peak_Q_factors": [
+    13.0,
+    13.0,
+    26.33,
+    13.0,
+    13.0,
+    13.0,
+    13.0,
+    13.0,
+    26.33,
+    13.0
+  ],
+  "Q_max": 26.33,
+  "phase_coherence": 0.950899,
+  "total_spectral_density": 0.000174,
+  "merit_figure": 365.3325,
+  "total_energy_final": 4.205632717080299e-11,
+  "elapsed_s": 196.1,
+  "per_probe_rms": {
+    "v00": 0.00961216,
+    "v01": 3.84e-06,
+    "v02": 6.49e-06,
+    "v03": 8.97e-06,
+    "v04": 8.7e-06,
+    "v05": 9.9e-06,
+    "v06": 3.46e-05,
+    "v07": 3.275e-05,
+    "v08": 3.459e-05,
+    "v09": 3.25e-05,
+    "v10": 1.128e-05,
+    "v11": 1.07e-05,
+    "v12": 1.295e-05,
+    "v13": 1.261e-05,
+    "center": 4.916e-05
+  }
+}

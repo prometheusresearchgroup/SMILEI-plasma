@@ -1,0 +1,123 @@
+{
+  "config": "P7",
+  "source_type": "pulse_train",
+  "material": "perfect",
+  "group": "Convergence",
+  "n_probes": 17,
+  "n_interior": 2587,
+  "n_wall": 2306,
+  "grid_N": 24,
+  "steps": 200,
+  "dx_mm": 8.3333,
+  "f0_GHz": 0.75,
+  "pulse_spacing_steps": 67,
+  "max_tip_rms": 1.2088232318317806e-10,
+  "mean_non_tip_rms": 0.5839808782696592,
+  "concentration_ratio": 0.0,
+  "max_rms": 5.52898140800942,
+  "mean_rms": 0.377869980082362,
+  "resonance_spectrum": [
+    {
+      "frequency": 1574591643.2444,
+      "amplitude": 0.00018847
+    },
+    {
+      "frequency": 2755535375.6778,
+      "amplitude": 0.00015433
+    },
+    {
+      "frequency": 1180943732.4333,
+      "amplitude": 0.0
+    },
+    {
+      "frequency": 2361887464.8667,
+      "amplitude": 0.0
+    }
+  ],
+  "mode_count": 4,
+  "peak_Q_factors": [
+    3.0,
+    2.0,
+    1.5,
+    0.0,
+    2.0,
+    1.0,
+    1.0,
+    3.0,
+    3.5,
+    1.5
+  ],
+  "Q_max": 3.5,
+  "phase_coherence": 0.576971,
+  "initial_energy": 3.0110880455680444e-10,
+  "max_energy": 8.065676460056181e-10,
+  "final_energy": 6.700693333527852e-10,
+  "energy_accumulation_ratio": 2.6787,
+  "energy_checkpoints": [
+    {
+      "step": 0,
+      "energy": 0.0
+    },
+    {
+      "step": 20,
+      "energy": 4.362536720758925e-11
+    },
+    {
+      "step": 40,
+      "energy": 4.0745323781621323e-10
+    },
+    {
+      "step": 60,
+      "energy": 9.495262909275937e-11
+    },
+    {
+      "step": 80,
+      "energy": 3.446527460128357e-13
+    },
+    {
+      "step": 100,
+      "energy": 7.495264131573975e-11
+    },
+    {
+      "step": 120,
+      "energy": 7.808121371688515e-10
+    },
+    {
+      "step": 140,
+      "energy": 5.953090798094252e-10
+    },
+    {
+      "step": 160,
+      "energy": 1.3501397222448475e-10
+    },
+    {
+      "step": 180,
+      "energy": 2.586472147569907e-10
+    },
+    {
+      "step": 190,
+      "energy": 6.700693333527852e-10
+    }
+  ],
+  "merit_figure": 0.0,
+  "elapsed_s": 0.1,
+  "per_probe_rms": {
+    "tip_0": 0.0,
+    "tip_1": 0.0,
+    "tip_2": 0.0,
+    "tip_3": 0.0,
+    "tip_4": 0.0,
+    "tip_5": 0.0,
+    "channel_0_1": 0.09731027,
+    "channel_1_2": 0.02975802,
+    "channel_2_3": 0.15079282,
+    "channel_3_4": 0.16813285,
+    "channel_4_5": 0.08007301,
+    "channel_5_0": 0.09464838,
+    "sphere_0": 0.00150629,
+    "sphere_1": 0.0730395,
+    "sphere_2": 0.02975802,
+    "sphere_3": 0.1697891,
+    "torus_center": 5.52898141
+  }
+}

@@ -1,0 +1,234 @@
+================================================================================
+  FINALIZED DEVICE DESIGN — FOR SMILEI SIMULATION
+  Date: 2026-04-05
+================================================================================
+
+THE DEVICE:
+  C5 torus + 6 bicone concentrators + connecting channels
+  NdFeB permanent magnet Halbach array around the tube
+  UV LED array at convergence zone (photoelectric electron source)
+  Diamond-like carbon interior coating
+  50 kV pulsed HV supply
+  Dual fuel: D₂ (neutron source) or H₂ + B target (clean energy)
+  Tabletop: ~20 cm diameter
+
+
+================================================================================
+  PHYSICAL SPECIFICATIONS
+================================================================================
+
+  TORUS:
+    Major radius: 8 cm
+    Minor radius (tube): 1.5 cm
+    Material: stainless steel 304 (low neutron activation)
+    Interior coating: DLC via PECVD
+    Wall thickness: 2-3 mm
+
+  BICONE CONCENTRATORS:
+    Count: 6, evenly spaced at 60° intervals
+    Half-angle: 35° (optimal from HPC-027)
+    Tip material: tungsten
+    Connected by channels along inner torus wall
+
+  CONVERGENCE ZONE:
+    Radius: ~1 cm sphere at geometric center
+    This is FREE SPACE — no material here
+    Ions bounce through this zone between opposing bicone pairs
+
+  MAGNETS:
+    Type: NdFeB (N52 grade) permanent magnets
+    Configuration: Halbach array around the torus tube
+    Field in bore: 1-2 T
+    Purpose: confine ions to tube center during transit
+    Cost: $200-400
+    Weight: ~500g
+    Lifetime: permanent (>10 years, <1% loss per decade)
+    No power supply needed.
+
+    CONFINEMENT HANDOFF:
+      In tube: magnets confine (ions at 5-10 keV, gyroradius fits)
+      At bicone: geometry focuses (ions accelerating)
+      At convergence: geometry + density determines physics
+      Return: magnets confine again (ions decelerating)
+
+  UV ELECTRON SOURCE:
+    Type: UV LED array (275 nm or shorter)
+    Position: around the convergence zone, aimed at tungsten surfaces
+    Purpose: photoelectric effect generates electrons AT the space
+             charge cloud, neutralizing positive ion buildup
+    Cost: $20-50
+    Power: <1 W
+    Lifetime: 50,000+ hours
+
+  HIGH VOLTAGE:
+    Supply: 50 kV DC, pulsed
+    Current: 10-50 mA average
+    Pulsing: IGBT switch or cascade stop-gap geometry
+    Power input: 500-2500 W
+    Cost: $3,000-5,000
+
+  VACUUM:
+    Base pressure: <10⁻³ Pa (before gas fill)
+    Operating pressure: 1-10 Pa (D₂ or H₂)
+    Pump: turbo or diffusion, oil-free preferred
+    Cost: $2,000-4,000
+
+
+================================================================================
+  MAINTENANCE EXPECTATIONS (with magnets + UV)
+================================================================================
+
+  Magnets prevent ion wall contact during tube transit.
+  UV neutralizes stray ions near surfaces.
+  Combined: wall bombardment reduced 10-100x vs unconfined.
+
+  DLC coating lifetime:     1-10 years (inspect annually)
+  Tungsten tip lifetime:    5-20 years (inspect annually)
+  UV LEDs:                  6+ years continuous
+  Magnets:                  10+ years
+  Vacuum seals (O-rings):   replace every 1-2 years ($20)
+  D₂/H₂ gas:               top off annually ($50)
+
+  Annual maintenance cost:  ~$200-500
+  Monthly cost:             ~$20-40
+
+
+================================================================================
+  SMILEI SIMULATION SPECIFICATIONS
+================================================================================
+
+  Smilei is compiled on Hetzner (5.78.189.153).
+  Binary: /root/Smilei/smilei
+
+  THE INPUT DECK MUST INCLUDE:
+
+  1. GEOMETRY:
+     C5 torus as a density profile / boundary condition.
+     6 bicone concentrators with 35° half-angle.
+     Connecting channels between adjacent bicone bases.
+     Convergence sphere at center (free space, no walls).
+
+  2. SPECIES:
+     Deuterium ions (D+): mass = 2 × 1836 m_e, charge = +1
+     Electrons: mass = 1 m_e, charge = -1
+     Both initialized in the torus interior at n = 2.4×10²⁰ m⁻³
+
+     FOR p-B11 CONFIG:
+     Protons (H+): mass = 1836 m_e, charge = +1
+     Electrons: mass = 1 m_e, charge = -1
+     Boron-11 target: stationary ion species at convergence zone
+
+  3. MAGNETIC FIELD:
+     Static toroidal B-field: B_toroidal = 1.5 T
+     Direction: along the torus tube circumference
+     This is a STATIC EXTERNAL field (permanent magnets).
+     In Smilei: use ExternalField with B_theta profile.
+
+  4. APPLIED ELECTRIC FIELD:
+     50 kV between central convergence region and torus wall.
+     Radial field pointing inward (toward center).
+     In Smilei: ExternalField for E_r.
+
+  5. PULSED SOURCE:
+     Inject new ion-electron pairs periodically.
+     Pulse duration: ~1 ns
+     Pulse rate: 1-10 MHz
+     Average power: same as continuous equivalent.
+     In Smilei: use time-dependent density profile or antenna.
+
+  6. UV ELECTRON SOURCE:
+     Model as a continuous low-energy electron source at the
+     convergence zone boundary. Electrons at 0.1-1 eV (thermal),
+     injected from the surface positions near convergence.
+     In Smilei: additional electron species with localized density.
+
+  7. COLLISIONS:
+     Coulomb: ion-ion, ion-electron, electron-electron
+     Coulomb_log: 10 (typical for this density/temperature)
+
+  8. NUCLEAR REACTIONS (if supported by Smilei):
+     D-D fusion cross section at the ion energy
+     Count fusion events per timestep
+     If not natively supported: post-process from ion energy
+     distribution at convergence.
+
+  9. DIAGNOSTICS:
+     - Ion density 2D slice (midplane) every 100 steps
+     - Electron density 2D slice
+     - Ion energy spectrum at convergence zone
+     - Particle count vs time (both species)
+     - Total field energy vs time
+     - Tracked particles (100 ions for trajectory visualization)
+
+  10. GRID AND TIME:
+      Smilei uses NORMALIZED UNITS.
+      Reference frequency: electron plasma frequency at n₀
+        ω_pe = sqrt(n₀ × e² / (m_e × ε₀))
+        At n₀ = 2.4×10²⁰: ω_pe = 2.77×10¹⁰ rad/s
+
+      Reference length: c/ω_pe = 0.0108 m = 1.08 cm
+      Grid: domain should cover 20 cm = 18.5 × c/ω_pe
+      Cell size: ~0.5 mm = 0.046 × c/ω_pe
+      Grid cells: ~400 per dimension (400³ = 64M cells)
+      — THIS IS LARGE. May need to reduce to 200³ or use 2D first.
+
+      Timestep: CFL for EM = dx/c = 1.67 ps
+      Simulation time: ~100 ns = 60,000 steps
+      — Feasible on 8 cores in a few hours at 200³.
+
+  RECOMMENDED APPROACH:
+    Phase 1: Run 2D (r-z cylindrical) to verify physics works.
+             Much faster. Captures the essential toroidal geometry
+             in axisymmetric approximation.
+    Phase 2: If 2D looks good, run 3D at 128³ or 200³.
+    Phase 3: Full 3D at 400³ if compute allows.
+
+
+================================================================================
+  SIX CONFIGURATIONS TO TEST
+================================================================================
+
+  Config 1: BASELINE
+    50 kV continuous, D₂ at 1 Pa, NO magnets, NO UV
+    Expected: ~43x concentration (matches PIC-001)
+
+  Config 2: + ELECTRONS (Smilei default)
+    Same as 1 but Smilei tracks both species self-consistently
+    Expected: higher concentration from electron screening
+
+  Config 3: + MAGNETIC FIELD
+    Add 1.5 T toroidal B-field (NdFeB Halbach array)
+    Expected: ions confined to tube center, longer confinement time
+
+  Config 4: + UV ELECTRON SOURCE
+    Add thermal electron source at convergence boundary
+    Expected: local neutralization of space charge at convergence
+
+  Config 5: + PULSED
+    1 ns pulses at 1 MHz, average power same as continuous
+    Expected: burst concentration higher than continuous
+
+  Config 6: ALL COMBINED (the real device)
+    Electrons + 1.5 T magnets + UV source + pulsed
+    Expected: maximum achievable concentration
+    THIS is what we build.
+
+
+================================================================================
+  SUCCESS CRITERIA
+================================================================================
+
+  The simulation succeeds if:
+  1. Concentration exceeds 100x (up from 43x baseline)
+  2. Ion energy at convergence exceeds 30 keV (fusion threshold)
+  3. Wall bombardment rate drops >10x with magnets
+  4. Pulsed mode shows higher peak concentration than continuous
+  5. Config 6 (all combined) produces >10¹³ n/s equivalent
+
+  If these criteria are met: BUILD THE PROTOTYPE.
+
+  If not: identify which mitigation underperforms and redesign.
+  The data dictates. The geometry speaks.
+
+
+================================================================================

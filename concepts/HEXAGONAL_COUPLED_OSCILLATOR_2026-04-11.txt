@@ -1,0 +1,197 @@
+HEXAGONAL COUPLED OSCILLATOR NETWORK
+======================================
+Date: 2026-04-11
+Status: CONCEPTUAL REFINEMENT
+Derived from: circuit language + PIC data + lattice geometry analysis
+
+==========================================================================
+CORE INSIGHT
+==========================================================================
+
+A hexagonal lattice is NOT a static container.
+Each hexagonal cell has pyramidal vertex geometry → it's a bicone.
+Each cell simultaneously CAPTURES and OSCILLATES.
+Shared cell walls couple neighboring oscillators.
+The entire lattice plane is a synchronized network of resonant filters.
+
+This is the bicone circuit (Contain → Oscillate → Contain) replicated
+at every cell in the lattice, coupled through shared faces.
+
+==========================================================================
+THE COUPLED RESONATOR MECHANISM
+==========================================================================
+
+1. Single hexagonal cell:
+   - 6 vertices, each at a pyramidal (tetrahedral) site
+   - Frequency enters → pyramidal compression at vertices
+   - Compressed wave reflects between opposing vertices (bicone oscillation)
+   - Hexagonal boundary prevents escape laterally
+   - Cell acts as: resonant filter (contain-oscillate-contain)
+
+2. Coupled cells (shared walls):
+   - Wall between two cells is shared → oscillation in cell A
+     drives cell B through the shared boundary
+   - Phase coupling: cells synchronize because shared walls
+     transmit the oscillation bidirectionally
+   - Result: coherent resonance across the entire plane
+
+3. Layered planes (HCP stacking):
+   - Each basal plane resonates independently
+   - Inter-plane coupling is WEAK (prismatic bonds, not basal)
+   - Planes can each sustain independent resonant frequency
+   - This is the same architecture as MgB2 superconductivity
+
+==========================================================================
+CIRCUIT LANGUAGE DESCRIPTION
+==========================================================================
+
+Single cell = RESONANT FILTER
+  Contain (hex boundary) → Oscillate (pyramidal bounce) → Contain
+
+Cell pair (shared wall) = SPATIAL RELAY
+  Oscillation in cell A → wall coupling → oscillation in cell B
+  Information (frequency) transfers without energy loss
+
+Full plane = CASCADE CAPTURE network
+  Every cell resonates → shared walls synchronize → plane-wide coherence
+  The individual resonant filter becomes a collective phenomenon
+
+Multiple planes = LAYERED CASCADE
+  Weak coupling between planes allows independent resonance
+  Each plane can resonate at different phase
+  But all at the same frequency (set by lattice parameters)
+
+==========================================================================
+WHY THIS CAPTURES FREQUENCY (not just passes through)
+==========================================================================
+
+The frequency is captured because:
+
+1. GEOMETRIC TRAPPING: Each cell's hexagonal boundary has no preferred
+   exit direction (6-fold symmetry = equal in all directions).
+   Unlike a channel ({4}-fold, energy exits along axes) or a
+   frustration cage ({5}-fold, energy never settles), the hexagon
+   distributes equally → no escape path dominates.
+
+2. PYRAMIDAL REFLECTION: At each vertex, the pyramidal geometry
+   reflects the wave back toward the cell center. The wave bounces
+   between vertices, building constructive interference at the
+   cell center with each cycle.
+
+3. COUPLED NEIGHBOR REINFORCEMENT: When cell A oscillates, it drives
+   cell B through the shared wall. Cell B's oscillation drives cell A
+   back. This bidirectional coupling REINFORCES the oscillation in
+   both cells. Energy that would decay in a single isolated cell
+   is sustained by the coupled network.
+
+4. LAYER ISOLATION: The weak inter-plane coupling means energy cannot
+   leak out of the resonant plane. The in-plane resonance is confined
+   to 2D. This is why the frequency STAYS — it has nowhere to go
+   vertically, and the in-plane geometry keeps it cycling.
+
+The result: input frequency is captured, amplified through coupled
+oscillation, and sustained indefinitely (in the ideal lattice).
+In real lattices, phonon damping provides the loss mechanism,
+but the coupled resonator network dramatically extends the
+resonance lifetime compared to a single cell.
+
+==========================================================================
+SUPERCONDUCTIVITY CONNECTION
+==========================================================================
+
+Superconductivity = zero resistance = infinite resonance lifetime.
+
+If the coupled hexagonal oscillator network sustains frequency
+indefinitely, that's electrical superconductivity in circuit terms.
+The electrons (which carry the frequency as their wave function)
+resonate across the coupled network without decay.
+
+Cooper pairing in BCS theory: two electrons with opposite momentum
+form a bound pair mediated by phonons. In geometric terms:
+  - The two electrons are at opposing pyramidal vertices of the same cell
+  - The phonon (lattice vibration) IS the pyramidal bounce
+  - The "pairing" is the geometric oscillation binding them
+  - The coherence length is the size of the coupled network
+
+MgB2's unusually high Tc (39K for a conventional superconductor)
+may be because the boron honeycomb is the PUREST hexagonal plane.
+No distortion. No mixed symmetry. Pure {6}-fold coupled oscillators.
+
+==========================================================================
+C_POTENTIAL DEEPENING MECHANISM
+==========================================================================
+
+The coupled oscillation does something specific to C_potential:
+
+1. The frequency captured in the network is HIGHER than the input
+   (geometric compression through pyramidal vertices)
+
+2. Higher frequency = higher energy per quantum (E = hv)
+
+3. Higher local energy density without higher temperature
+   (the energy is in coherent oscillation, not random thermal motion)
+
+4. The C_potential well depth depends on local energy density
+   (TLT: deeper C_potential = more energy concentrated geometrically)
+
+5. Therefore: the coupled hexagonal network deepens C_potential
+   by concentrating frequency energy coherently across the plane
+
+6. If deep enough: the material's effective dimensional position shifts
+   → 4D expression onset → framerate differential → reduced gravity
+
+The key distinction: this is NOT heating. The energy is in FREQUENCY,
+not temperature. A hot material has random kinetic energy.
+A resonating lattice has coherent frequency energy.
+Same total energy, fundamentally different C_potential effect.
+
+==========================================================================
+EXPERIMENTAL SIGNATURE
+==========================================================================
+
+If this mechanism is real, a hexagonal lattice driven at its resonant
+frequency should show:
+
+1. Anomalous phonon lifetime (longer than thermal prediction)
+   → the coupled network sustains oscillation beyond normal decay
+
+2. Enhanced harmonic generation (output at multiples of input)
+   → the pyramidal compression creates harmonics
+
+3. In-plane coherence signature (diffraction pattern change)
+   → the synchronized oscillation creates a coherent plane
+
+4. Temperature-independent resonance (not broadened by thermal noise)
+   → the geometric mechanism doesn't depend on temperature
+
+5. If C_potential deepening occurs:
+   → weight anomaly on precision balance during resonant excitation
+   → the test: drive a hexagonal lattice at its resonant frequency
+      and measure weight change
+
+==========================================================================
+MATERIAL SELECTION FOR EXPERIMENT
+==========================================================================
+
+Best candidates (pure hexagonal, accessible, measurable):
+
+Mg (Z=12): lightest HCP, near-ideal c/a (1.624), low melting (650°C)
+  Advantage: large weight → easier to measure anomaly
+  Disadvantage: reactive
+
+Zn (Z=30): distorted HCP (c/a=1.856), expands hex cells
+  Advantage: stable, accessible, large expanded cells
+  Disadvantage: heavy, small relative change harder to detect
+
+Ti (Z=22): compressed HCP (c/a=1.588), sharper pyramids
+  Advantage: strong cascade compression
+  Disadvantage: expensive, hard to machine
+
+Be (Z=4): near-ideal HCP (c/a=1.568), very light
+  Advantage: lightest HCP, maximum relative effect if any
+  Disadvantage: toxic, requires containment
+
+MgB2: boron honeycomb + Mg prismatic
+  Advantage: purest hexagonal layer, superconductor (confirms
+  the resonance mechanism extends to electronic properties)
+  Disadvantage: ceramic, brittle, requires synthesis

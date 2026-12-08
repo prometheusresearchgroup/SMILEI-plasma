@@ -1,0 +1,104 @@
+{
+  "geometry": "R4_Single_Bicone_35deg",
+  "group": "Reference",
+  "n_probes": 21,
+  "n_interior": 58469,
+  "n_wall": 21376,
+  "grid_N": 128,
+  "steps": 5000,
+  "max_tip_rms": 1.3350998605719821e-06,
+  "mean_non_tip_rms": 0.0001140822643233122,
+  "concentration_ratio": 0.0117,
+  "max_rms": 0.00018778827259546127,
+  "mean_rms": 0.00010871335172984836,
+  "std_rms": 5.121075032241674e-05,
+  "resonance_spectrum": [
+    {
+      "frequency": 3071371298.5243,
+      "amplitude": 4.417e-05
+    },
+    {
+      "frequency": 2977409652.6804,
+      "amplitude": 4.001e-05
+    },
+    {
+      "frequency": 458063023.4893,
+      "amplitude": 9e-08
+    },
+    {
+      "frequency": 2519346629.1911,
+      "amplitude": 8e-08
+    },
+    {
+      "frequency": 1603220582.2125,
+      "amplitude": 8e-08
+    },
+    {
+      "frequency": 610750697.9857,
+      "amplitude": 7e-08
+    },
+    {
+      "frequency": 4656974072.1411,
+      "amplitude": 7e-08
+    },
+    {
+      "frequency": 4275254885.9,
+      "amplitude": 7e-08
+    },
+    {
+      "frequency": 5191380932.8786,
+      "amplitude": 6e-08
+    },
+    {
+      "frequency": 3588160350.6661,
+      "amplitude": 6e-08
+    },
+    {
+      "frequency": 1832252093.9572,
+      "amplitude": 6e-08
+    }
+  ],
+  "mode_count": 11,
+  "spectral_width": 4733317909.3893,
+  "peak_Q_factors": [
+    1.5,
+    11.0,
+    5.25,
+    21.0,
+    2.67,
+    20.33,
+    18.67,
+    22.67,
+    7.83,
+    12.0
+  ],
+  "Q_max": 22.67,
+  "phase_coherence": 0.722288,
+  "total_spectral_density": 0.0,
+  "merit_figure": 0.1916,
+  "total_energy_final": 1.2704128027341e-10,
+  "elapsed_s": 196.4,
+  "per_probe_rms": {
+    "apex": 1.34e-06,
+    "z_up_0.2": 5.58e-05,
+    "z_dn_0.2": 0.00012355,
+    "z_up_0.4": 5.902e-05,
+    "z_dn_0.4": 0.0001573,
+    "z_up_0.6": 8.888e-05,
+    "z_dn_0.6": 0.00017572,
+    "z_up_0.8": 0.00012546,
+    "z_dn_0.8": 0.00018779,
+    "eq_up_0": 6.478e-05,
+    "eq_dn_0": 0.00017893,
+    "eq_up_1": 5.856e-05,
+    "eq_dn_1": 0.00015414,
+    "eq_up_2": 7.193e-05,
+    "eq_dn_2": 0.00012498,
+    "eq_up_3": 6.209e-05,
+    "eq_dn_3": 0.00012306,
+    "eq_up_4": 7.357e-05,
+    "eq_dn_4": 0.00015303,
+    "eq_up_5": 7.001e-05,
+    "eq_dn_5": 0.00017307
+  }
+}

@@ -1,0 +1,195 @@
+HEXAGONAL CASCADE FREQUENCY CAPTURE — Design Concept
+======================================================
+Date: 2026-04-11
+Status: CONCEPTUAL — derived from circuit language + PIC data + TLT
+
+==========================================================================
+THE MECHANISM
+==========================================================================
+
+1. PYRAMID FOCUSES: Wide wavefront → narrow apex. Each progressive
+   narrowing compresses the wave. Compression = higher frequency.
+   The geometry IS the frequency multiplier.
+
+2. HEXAGON CAPTURES: Space-filling containment. The frequency enters
+   a hexagonal cell and cannot escape because all neighboring cells
+   are doing the same thing. No diffusion. No leakage.
+
+3. HCP LATTICE = BOTH: Each atom in HCP sits at the apex of a
+   tetrahedral arrangement (pyramid). The overall structure is
+   hexagonal (containment). The lattice simultaneously cascades
+   AND captures. Each cell is both pyramid and container.
+
+The frequency cascade is:
+  Input (plasma freq) → pyramid compression → hexagonal capture
+                      → internal resonance → C_potential deepening
+
+==========================================================================
+WHY HEXAGONAL
+==========================================================================
+
+From the circuit language classification:
+  - Hexagonal/prismatic geometry = LAYER (concentrate within layers)
+  - Prism+Prism pair = CONDUCT (layered conduction — energy flows
+    within the layer but not between layers)
+  - In 3D space-filling context, hexagonal = maximum packing efficiency
+    with minimum surface area (Kelvin problem)
+
+A hexagonal lattice captures frequency because:
+  1. Each cell is bounded by 6 neighbors (no gaps)
+  2. The {6}-fold symmetry distributes equally (no preferred escape path)
+  3. Layered structure means frequency is confined to planes
+  4. Energy cascades WITHIN the layer through the pyramidal local geometry
+  5. No path exists for energy to leave the plane
+
+This is different from {5}-fold frustration (which prevents settling)
+and different from {4}-fold channeling (which routes along axes).
+The hexagon HOLDS.
+
+==========================================================================
+HCP METALS AS CANDIDATES
+==========================================================================
+
+HCP metals with hexagonal lattice:
+  Mg  — c/a = 1.624 (near ideal 1.633) — lightest, most accessible
+  Ti  — c/a = 1.588 — strong, high melting point
+  Zr  — c/a = 1.593 — nuclear/aerospace
+  Co  — c/a = 1.623 — magnetic
+  Zn  — c/a = 1.856 — DISTORTED (expanded along c, compressed in plane)
+  Hf  — c/a = 1.582 — refractory
+  Re  — c/a = 1.615 — extremely dense, high melting
+  Os  — c/a = 1.579 — densest element
+  Cd  — c/a = 1.886 — most distorted HCP
+
+The c/a ratio matters: it determines the pyramidal angle.
+  Ideal c/a = 1.633 → perfect tetrahedral angle (109.5°)
+  c/a < 1.633 → compressed pyramids (sharper focus)
+  c/a > 1.633 → expanded pyramids (wider focus)
+
+For frequency cascade: SHARPER pyramids = more compression per bounce
+  → Ti (1.588), Zr (1.593), Hf (1.582), Os (1.579) are the sharpest
+  → These compress the wave MORE per bounce cycle
+
+For frequency capture: WIDER cells = more volume to hold frequency
+  → Zn (1.856), Cd (1.886) have the most expanded hex cells
+  → These hold MORE energy per cell
+
+Optimal might be a balance — or a layered structure with sharp
+pyramids feeding into wide capture cells.
+
+==========================================================================
+MgB2 — THE NATURAL CANDIDATE?
+==========================================================================
+
+MgB2 superconductor structure:
+  - Boron layer: PURE hexagonal honeycomb (graphene-like)
+  - Mg layer: atoms in prismatic sites above/below B hexagons
+  - B-B bonds within layer: sp2 (conducting plane)
+  - Mg-B bonds: electron donation into B layer
+
+In circuit language:
+  - B layer = Prism+Prism (CONDUCT — layered conduction)
+  - Mg sites = pyramidal focus into the B plane
+  - Structure = alternating CASCADE (Mg→B focus) + CAPTURE (B hex layer)
+
+This is EXACTLY the cascade+capture geometry.
+MgB2 is a superconductor below 39K. The boron honeycomb layer
+conducts without resistance. The Mg pyramidal sites inject
+electrons into the conducting plane.
+
+If the cascade mechanism deepens C_potential:
+  The frequency cascade through Mg pyramids into B hexagonal capture
+  might be what enables superconductivity. The B layer at cascaded
+  frequency accesses a deeper C_potential where electron pairing
+  (Cooper pairs) is geometrically favorable.
+
+This is SPECULATION but the geometry matches perfectly.
+
+==========================================================================
+DESIGN IMPLICATION FOR THE DEVICE
+==========================================================================
+
+Instead of a Gallium target at the focal point:
+  - Use a hexagonal lattice target (HCP metal or MgB2)
+  - The plasma torus generates broad-spectrum frequency
+  - The bicone geometry focuses and cascades (pyramid compression)
+  - The hexagonal lattice captures the cascaded frequency
+  - The captured frequency deepens C_potential within the lattice
+  - The lattice material determines which harmonic is captured
+    (set by the lattice spacing and phonon spectrum)
+
+The lattice spacing of the hexagonal material determines the
+RESONANT FREQUENCY of capture. Different HCP metals have different
+lattice parameters → different capture frequencies.
+
+  Mg: a = 3.209 Å → resonant frequency set by lattice phonons
+  Ti: a = 2.951 Å → tighter lattice, higher frequency
+  Os: a = 2.734 Å → tightest, highest natural frequency
+
+The device can be TUNED by selecting the hexagonal lattice material.
+
+==========================================================================
+ANGLED REFLECTORS
+==========================================================================
+
+Instead of diamond walls (which filtered EM for the ECR drive):
+  - Angled reflective surfaces inside the torus
+  - Angles set to reinforce the pyramidal compression mode
+  - The reflection angle determines which standing wave pattern
+    is amplified inside the cavity
+  - For hexagonal cascade: reflectors at 60° intervals
+    (matching the {6}-fold symmetry of the target lattice)
+  - For pyramidal focusing: reflectors tilted to create convergence
+    toward the target lattice position
+
+The PIC data showed the geometry concentrates plasma 80× without
+any reflectors. With reflectors tuned to the cascade mode,
+the concentration could be significantly higher.
+
+==========================================================================
+OPEN QUESTIONS
+==========================================================================
+
+1. What is the phonon spectrum of the candidate HCP metals at the
+   specific c/a ratio? This determines the capture frequency.
+
+2. Does the pyramidal local geometry in HCP actually cascade frequency
+   as predicted? Need FDTD simulation of wave propagation through
+   HCP lattice at various c/a ratios.
+
+3. What lattice spacing matches the 7th harmonic of the concentrated
+   plasma frequency (254 THz)? Need: a = c / (n × f) calculation.
+
+4. Can the cascade mechanism be observed experimentally? A hexagonal
+   lattice driven at its base frequency should emit at harmonics
+   if the cascade is real. Raman spectroscopy would show this.
+
+5. The c/a ratio determines the pyramid angle. Is there an optimal
+   angle for cascade? The bicone FDTD data showed 35° was optimal
+   for EM concentration. Does the same angle apply at lattice scale?
+
+==========================================================================
+CONNECTION TO CIRCUIT LANGUAGE
+==========================================================================
+
+This device concept, expressed in circuit notation:
+
+Layer 1 (components):
+  - Torus = CIRCULATE (ring topology, plasma cycles)
+  - Bicone/pyramid = OSCILLATE (cascade frequency)
+  - Hexagonal lattice = LAYER (planar capture)
+
+Layer 2 (pairs):
+  - Plasma torus + bicone focus = PULSE-ROUTE
+    (pulsed oscillation distributed through routing)
+  - Bicone focus + hex lattice = PULSE-STORE
+    (cascaded frequency captured in containment)
+
+Layer 3 (circuit):
+  - Torus + Bicone + Hex lattice = ?
+  - This is a new circuit type not in our current 7:
+    CASCADE CAPTURE (circulate → oscillate → capture)
+  - The torus circulates, the bicone cascades frequency upward,
+    the hexagonal lattice captures the output
+
+This is the 8th circuit type. The geometry dictates the function.

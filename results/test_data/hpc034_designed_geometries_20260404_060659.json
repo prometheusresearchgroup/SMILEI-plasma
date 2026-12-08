@@ -1,0 +1,968 @@
+{
+  "test": "HPC-034",
+  "description": "Designed Geometries -- Superconductor, Magnet, Conductor, Fusion",
+  "date": "2026-04-04T06:06:59.548369+00:00",
+  "parameters": {
+    "grid": 96,
+    "steps": 5000,
+    "n_geometries": 14
+  },
+  "total_elapsed_s": 1084.9,
+  "results": [
+    {
+      "geometry": "REF_Truncated_Octahedron_BCC",
+      "group": "Reference",
+      "benchmark": "",
+      "n_vertices": 24,
+      "n_interior": 26893,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.0012032599979429296,
+      "min_vertex_rms": 7.334656060315206e-05,
+      "mean_vertex_rms": 0.0006685425962525991,
+      "std_vertex_rms": 0.00040610298090290386,
+      "mean_equatorial_rms": 0.05956105783371209,
+      "center_rms": 0.0077504873681557935,
+      "concentration_ratio": 0.0202,
+      "uniformity": 0.3926,
+      "differentiation_ratio": 16.4051,
+      "vertex_type_summary": {
+        "uniform": {
+          "count": 24,
+          "mean_rms": 0.0006685425962525991,
+          "std_rms": 0.00040610298090290386,
+          "max_rms": 0.0012032599979429296,
+          "min_rms": 7.334656060315206e-05
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2981990282.9153,
+          "amplitude": 0.00223029
+        }
+      ],
+      "mode_count": 1,
+      "spectral_width": 0.0,
+      "peak_Q_factors": [
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33
+      ],
+      "phase_coherence": 0.996193,
+      "total_spectral_density": 0.000107,
+      "doublet_gap_normalized": null,
+      "doublet_ratio": null,
+      "total_energy_final": 3.33979914036997e-13,
+      "elapsed_s": 77.9,
+      "per_vertex_rms": {
+        "v00": 0.00116351,
+        "v01": 0.00098517,
+        "v02": 0.00106858,
+        "v03": 0.00086818,
+        "v04": 0.0007751,
+        "v05": 0.0008753,
+        "v06": 0.00075383,
+        "v07": 0.00081031,
+        "v08": 0.00120326,
+        "v09": 0.00101249,
+        "v10": 0.0010869,
+        "v11": 0.00088368,
+        "v12": 0.00111181,
+        "v13": 0.00073801,
+        "v14": 0.00100168,
+        "v15": 0.00072546,
+        "v16": 7.335e-05,
+        "v17": 0.00011815,
+        "v18": 0.00012581,
+        "v19": 0.00017522,
+        "v20": 9.98e-05,
+        "v21": 0.00014097,
+        "v22": 0.00010329,
+        "v23": 0.00014513
+      }
+    },
+    {
+      "geometry": "REF_Rhombic_Dodecahedron_FCC",
+      "group": "Reference",
+      "benchmark": "",
+      "n_vertices": 14,
+      "n_interior": 19887,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.002493504266754783,
+      "min_vertex_rms": 3.66596607632343e-05,
+      "mean_vertex_rms": 0.0010828166882074516,
+      "std_vertex_rms": 0.0008097900030898964,
+      "mean_equatorial_rms": 0.05951482413806636,
+      "center_rms": 0.007697534300561757,
+      "concentration_ratio": 0.0419,
+      "uniformity": 0.2521,
+      "differentiation_ratio": 68.0177,
+      "vertex_type_summary": {
+        "3-valent": {
+          "count": 8,
+          "mean_rms": 0.0017045114999785457,
+          "std_rms": 0.0004440652948894982,
+          "max_rms": 0.002493504266754783,
+          "min_rms": 0.0011399259392401882
+        },
+        "4-valent": {
+          "count": 6,
+          "mean_rms": 0.00025389027251266017,
+          "std_rms": 0.0002544066530752989,
+          "max_rms": 0.0006773600977775725,
+          "min_rms": 3.66596607632343e-05
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2981226844.5428,
+          "amplitude": 0.00221319
+        }
+      ],
+      "mode_count": 1,
+      "spectral_width": 0.0,
+      "peak_Q_factors": [
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33
+      ],
+      "phase_coherence": 0.994798,
+      "total_spectral_density": 0.000122,
+      "doublet_gap_normalized": null,
+      "doublet_ratio": null,
+      "total_energy_final": 3.3395858235925335e-13,
+      "elapsed_s": 77.3,
+      "per_vertex_rms": {
+        "v00": 0.00161809,
+        "v01": 0.00230883,
+        "v02": 0.00180406,
+        "v03": 0.0024935,
+        "v04": 0.00113993,
+        "v05": 0.00140165,
+        "v06": 0.00134355,
+        "v07": 0.0015265,
+        "v08": 7.99e-05,
+        "v09": 9.125e-05,
+        "v10": 3.666e-05,
+        "v11": 9.932e-05,
+        "v12": 0.00067736,
+        "v13": 0.00053885
+      }
+    },
+    {
+      "geometry": "REF_Regular_Tetrahedron_Diamond",
+      "group": "Reference",
+      "benchmark": "",
+      "n_vertices": 4,
+      "n_interior": 5225,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.023079716602419288,
+      "min_vertex_rms": 0.0005520527492876917,
+      "mean_vertex_rms": 0.012307490177983806,
+      "std_vertex_rms": 0.008720717494546974,
+      "mean_equatorial_rms": 0.046302895757979114,
+      "center_rms": 0.006603000205971886,
+      "concentration_ratio": 0.4985,
+      "uniformity": 0.2914,
+      "differentiation_ratio": 41.8071,
+      "vertex_type_summary": {
+        "tet_vertex": {
+          "count": 4,
+          "mean_rms": 0.012307490177983806,
+          "std_rms": 0.008720717494546974,
+          "max_rms": 0.023079716602419288,
+          "min_rms": 0.0005520527492876917
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2977409652.6804,
+          "amplitude": 0.00735037
+        },
+        {
+          "frequency": 5983448244.3288,
+          "amplitude": 0.00138475
+        }
+      ],
+      "mode_count": 2,
+      "spectral_width": 3006038591.6485,
+      "peak_Q_factors": [
+        13.0,
+        26.0,
+        52.0,
+        17.33,
+        17.33,
+        52.5,
+        26.5,
+        25.5
+      ],
+      "phase_coherence": 0.359739,
+      "total_spectral_density": 0.00134,
+      "doublet_gap_normalized": 2.004026,
+      "doublet_ratio": 0.188392,
+      "total_energy_final": 2.1403839811640069e-10,
+      "elapsed_s": 77.4,
+      "per_vertex_rms": {
+        "v00": 0.00055205,
+        "v01": 0.02307972,
+        "v02": 0.0078247,
+        "v03": 0.01777349
+      }
+    },
+    {
+      "geometry": "REF_Sphere_Control",
+      "group": "Reference",
+      "benchmark": "",
+      "n_vertices": 42,
+      "n_interior": 38911,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.001483254578274171,
+      "min_vertex_rms": 8.457793900344098e-05,
+      "mean_vertex_rms": 0.0009627125419819501,
+      "std_vertex_rms": 0.0004287065671586031,
+      "mean_equatorial_rms": 0.05966979845573353,
+      "center_rms": 0.007817705001790336,
+      "concentration_ratio": 0.0249,
+      "uniformity": 0.5547,
+      "differentiation_ratio": 17.5371,
+      "vertex_type_summary": {
+        "uniform": {
+          "count": 42,
+          "mean_rms": 0.0009627125419819501,
+          "std_rms": 0.0004287065671586031,
+          "max_rms": 0.001483254578274171,
+          "min_rms": 8.457793900344098e-05
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2977409652.6804,
+          "amplitude": 0.00225111
+        }
+      ],
+      "mode_count": 1,
+      "spectral_width": 0.0,
+      "peak_Q_factors": [
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33
+      ],
+      "phase_coherence": 0.999194,
+      "total_spectral_density": 0.000155,
+      "doublet_gap_normalized": null,
+      "doublet_ratio": null,
+      "total_energy_final": 3.340344223012187e-13,
+      "elapsed_s": 77.0,
+      "per_vertex_rms": {
+        "v00": 0.00141178,
+        "v01": 0.00146017,
+        "v02": 0.00144829,
+        "v03": 0.00137825,
+        "v04": 0.00141138,
+        "v05": 0.00132018,
+        "v06": 0.00148325,
+        "v07": 0.00142231,
+        "v08": 0.00131579,
+        "v09": 0.0013241,
+        "v10": 0.00080566,
+        "v11": 0.00087373,
+        "v12": 0.0010091,
+        "v13": 0.00089389,
+        "v14": 0.00111504,
+        "v15": 0.00047543,
+        "v16": 0.00030415,
+        "v17": 0.0002066,
+        "v18": 0.00019118,
+        "v19": 8.458e-05,
+        "v20": 0.00018817,
+        "v21": 0.00030198,
+        "v22": 0.00048891,
+        "v23": 0.00034654,
+        "v24": 0.00038881,
+        "v25": 0.0006668,
+        "v26": 0.00071893,
+        "v27": 0.00114608,
+        "v28": 0.00098296,
+        "v29": 0.00088221,
+        "v30": 0.00099128,
+        "v31": 0.00083862,
+        "v32": 0.00108047,
+        "v33": 0.00127495,
+        "v34": 0.00131066,
+        "v35": 0.00132391,
+        "v36": 0.0011667,
+        "v37": 0.0011018,
+        "v38": 0.00134352,
+        "v39": 0.00133682,
+        "v40": 0.00131592,
+        "v41": 0.00130299
+      }
+    },
+    {
+      "geometry": "A1_Truncated_Cube",
+      "group": "A_Superconductor",
+      "benchmark": "REF_Truncated_Octahedron_BCC",
+      "n_vertices": 24,
+      "n_interior": 23429,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.0008980075747661418,
+      "min_vertex_rms": 0.0002841809286495707,
+      "mean_vertex_rms": 0.0005345283100876559,
+      "std_vertex_rms": 0.0001909559794209355,
+      "mean_equatorial_rms": 0.05962117448964837,
+      "center_rms": 0.00774943695225704,
+      "concentration_ratio": 0.0151,
+      "uniformity": 0.6428,
+      "differentiation_ratio": 3.16,
+      "vertex_type_summary": {
+        "trunc_cube": {
+          "count": 24,
+          "mean_rms": 0.0005345283100876559,
+          "std_rms": 0.0001909559794209355,
+          "max_rms": 0.0008980075747661418,
+          "min_rms": 0.0002841809286495707
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2977409652.6804,
+          "amplitude": 0.00222816
+        }
+      ],
+      "mode_count": 1,
+      "spectral_width": 0.0,
+      "peak_Q_factors": [
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33
+      ],
+      "phase_coherence": 0.999861,
+      "total_spectral_density": 9.7e-05,
+      "doublet_gap_normalized": null,
+      "doublet_ratio": null,
+      "total_energy_final": 3.3395630553469113e-13,
+      "elapsed_s": 77.5,
+      "per_vertex_rms": {
+        "v00": 0.00068189,
+        "v01": 0.00084801,
+        "v02": 0.0003232,
+        "v03": 0.00056376,
+        "v04": 0.00067225,
+        "v05": 0.00028418,
+        "v06": 0.00054567,
+        "v07": 0.00071866,
+        "v08": 0.0005511,
+        "v09": 0.00028823,
+        "v10": 0.00036254,
+        "v11": 0.00035486,
+        "v12": 0.00089801,
+        "v13": 0.00076078,
+        "v14": 0.00035293,
+        "v15": 0.00067933,
+        "v16": 0.00057763,
+        "v17": 0.00030847,
+        "v18": 0.00077371,
+        "v19": 0.00068124,
+        "v20": 0.00054985,
+        "v21": 0.00037201,
+        "v22": 0.00033544,
+        "v23": 0.00034494
+      }
+    },
+    {
+      "geometry": "A2_Cuboctahedron",
+      "group": "A_Superconductor",
+      "benchmark": "REF_Truncated_Octahedron_BCC",
+      "n_vertices": 12,
+      "n_interior": 20749,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.0010330440844988893,
+      "min_vertex_rms": 5.177019077083021e-05,
+      "mean_vertex_rms": 0.00048386913182393246,
+      "std_vertex_rms": 0.0003416001578591885,
+      "mean_equatorial_rms": 0.059604133963349105,
+      "center_rms": 0.007756302697110084,
+      "concentration_ratio": 0.0173,
+      "uniformity": 0.294,
+      "differentiation_ratio": 19.9544,
+      "vertex_type_summary": {
+        "cuboctahedron": {
+          "count": 12,
+          "mean_rms": 0.00048386913182393246,
+          "std_rms": 0.0003416001578591885,
+          "max_rms": 0.0010330440844988893,
+          "min_rms": 5.177019077083021e-05
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2977409652.6804,
+          "amplitude": 0.00223011
+        }
+      ],
+      "mode_count": 1,
+      "spectral_width": 0.0,
+      "peak_Q_factors": [
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33
+      ],
+      "phase_coherence": 0.997061,
+      "total_spectral_density": 9.2e-05,
+      "doublet_gap_normalized": null,
+      "doublet_ratio": null,
+      "total_energy_final": 3.33962024701151e-13,
+      "elapsed_s": 77.6,
+      "per_vertex_rms": {
+        "v00": 5.381e-05,
+        "v01": 0.00103304,
+        "v02": 0.00085473,
+        "v03": 5.177e-05,
+        "v04": 0.00078405,
+        "v05": 0.00067205,
+        "v06": 0.00010366,
+        "v07": 0.00071687,
+        "v08": 0.00073811,
+        "v09": 6.909e-05,
+        "v10": 0.00036232,
+        "v11": 0.00036692
+      }
+    },
+    {
+      "geometry": "A3_Truncated_Tetrahedron",
+      "group": "A_Superconductor",
+      "benchmark": "REF_Truncated_Octahedron_BCC",
+      "n_vertices": 12,
+      "n_interior": 14573,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.00026821744111166213,
+      "min_vertex_rms": 9.356430292094586e-05,
+      "mean_vertex_rms": 0.00017115013007406763,
+      "std_vertex_rms": 5.01483923499987e-05,
+      "mean_equatorial_rms": 0.05865049009947649,
+      "center_rms": 0.00699842096069422,
+      "concentration_ratio": 0.0046,
+      "uniformity": 0.707,
+      "differentiation_ratio": 2.8667,
+      "vertex_type_summary": {
+        "trunc_tet": {
+          "count": 12,
+          "mean_rms": 0.00017115013007406763,
+          "std_rms": 5.01483923499987e-05,
+          "max_rms": 0.00026821744111166213,
+          "min_rms": 9.356430292094586e-05
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2977409652.6804,
+          "amplitude": 0.00201326
+        }
+      ],
+      "mode_count": 1,
+      "spectral_width": 0.0,
+      "peak_Q_factors": [
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33
+      ],
+      "phase_coherence": 0.997868,
+      "total_spectral_density": 7.1e-05,
+      "doublet_gap_normalized": null,
+      "doublet_ratio": null,
+      "total_energy_final": 3.338351459419159e-13,
+      "elapsed_s": 77.6,
+      "per_vertex_rms": {
+        "v00": 0.0001375,
+        "v01": 0.00015617,
+        "v02": 0.00012454,
+        "v03": 9.356e-05,
+        "v04": 0.00019757,
+        "v05": 0.00017876,
+        "v06": 0.00022437,
+        "v07": 0.00015151,
+        "v08": 0.00026822,
+        "v09": 0.00010815,
+        "v10": 0.00022586,
+        "v11": 0.00018759
+      }
+    },
+    {
+      "geometry": "B1_Distorted_Trunc_Oct",
+      "group": "B_Magnet",
+      "benchmark": "REF_Truncated_Octahedron_BCC",
+      "n_vertices": 24,
+      "n_interior": 26893,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.0012032599979429296,
+      "min_vertex_rms": 7.334656060315206e-05,
+      "mean_vertex_rms": 0.0006685425962525991,
+      "std_vertex_rms": 0.00040610298090290386,
+      "mean_equatorial_rms": 0.05956105783371209,
+      "center_rms": 0.0077504873681557935,
+      "concentration_ratio": 0.0202,
+      "uniformity": 0.3926,
+      "differentiation_ratio": 16.4051,
+      "vertex_type_summary": {
+        "distorted_trunc_oct": {
+          "count": 24,
+          "mean_rms": 0.0006685425962525991,
+          "std_rms": 0.00040610298090290386,
+          "max_rms": 0.0012032599979429296,
+          "min_rms": 7.334656060315206e-05
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2981990282.9153,
+          "amplitude": 0.00223029
+        }
+      ],
+      "mode_count": 1,
+      "spectral_width": 0.0,
+      "peak_Q_factors": [
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33
+      ],
+      "phase_coherence": 0.996193,
+      "total_spectral_density": 0.000107,
+      "doublet_gap_normalized": null,
+      "doublet_ratio": null,
+      "total_energy_final": 3.33979914036997e-13,
+      "elapsed_s": 77.6,
+      "per_vertex_rms": {
+        "v00": 0.00116351,
+        "v01": 0.00098517,
+        "v02": 0.00106858,
+        "v03": 0.00086818,
+        "v04": 0.0007751,
+        "v05": 0.0008753,
+        "v06": 0.00075383,
+        "v07": 0.00081031,
+        "v08": 0.00120326,
+        "v09": 0.00101249,
+        "v10": 0.0010869,
+        "v11": 0.00088368,
+        "v12": 0.00111181,
+        "v13": 0.00073801,
+        "v14": 0.00100168,
+        "v15": 0.00072546,
+        "v16": 7.335e-05,
+        "v17": 0.00011815,
+        "v18": 0.00012581,
+        "v19": 0.00017522,
+        "v20": 9.98e-05,
+        "v21": 0.00014097,
+        "v22": 0.00010329,
+        "v23": 0.00014513
+      }
+    },
+    {
+      "geometry": "B2_Mixed_Void_BCC",
+      "group": "B_Magnet",
+      "benchmark": "REF_Truncated_Octahedron_BCC",
+      "n_probes": 27,
+      "n_void_cells": 870799,
+      "n_wall_cells": 13937,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_probe_rms": 2.8148012639608687e-21,
+      "min_probe_rms": 0.0,
+      "mean_probe_rms": 8.86262090637549e-22,
+      "std_probe_rms": 1.040844213991897e-21,
+      "center_rms": 0.0,
+      "concentration_ratio": 0,
+      "uniformity": -0.1744,
+      "resonance_spectrum": [
+        {
+          "frequency": 2929694754.4002,
+          "amplitude": 0.0
+        },
+        {
+          "frequency": 1477253250.753,
+          "amplitude": 0.0
+        }
+      ],
+      "mode_count": 2,
+      "spectral_width": 1452441503.6473,
+      "peak_Q_factors": [
+        17.0,
+        8.67,
+        17.33,
+        17.0,
+        8.67,
+        17.0,
+        17.0,
+        12.5,
+        17.33,
+        17.0
+      ],
+      "phase_coherence": 0.912173,
+      "total_spectral_density": 0.0,
+      "doublet_gap_normalized": 0.968294,
+      "doublet_ratio": 0.559555,
+      "total_energy_final": 2.424752933161134e-11,
+      "elapsed_s": 77.6
+    },
+    {
+      "geometry": "C1_2D_Hexagonal_Sheet",
+      "group": "C_Conductor",
+      "benchmark": "REF_Rhombic_Dodecahedron_FCC",
+      "n_probes": 48,
+      "n_void_cells": 874378,
+      "n_wall_cells": 10358,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_probe_rms": 0.018870742515190247,
+      "min_probe_rms": 1.972961139880637e-10,
+      "mean_probe_rms": 0.0017216499529784694,
+      "std_probe_rms": 0.0026219947421812014,
+      "center_rms": 0.005817293214555145,
+      "concentration_ratio": 3.2439,
+      "uniformity": -0.523,
+      "resonance_spectrum": [
+        {
+          "frequency": 2969393549.7693,
+          "amplitude": 0.00547028
+        },
+        {
+          "frequency": 5916647386.7367,
+          "amplitude": 0.00010039
+        }
+      ],
+      "mode_count": 2,
+      "spectral_width": 2947253836.9673,
+      "peak_Q_factors": [
+        26.0,
+        17.33,
+        34.67,
+        26.0,
+        26.0,
+        17.33,
+        26.0,
+        17.33,
+        17.0,
+        17.33
+      ],
+      "phase_coherence": 0.642094,
+      "total_spectral_density": 0.000736,
+      "doublet_gap_normalized": 1.964836,
+      "doublet_ratio": 0.018352,
+      "total_energy_final": 2.0387570104363206e-11,
+      "elapsed_s": 76.9
+    },
+    {
+      "geometry": "C2_Sharpened_Rhombic_Dodec",
+      "group": "C_Conductor",
+      "benchmark": "REF_Rhombic_Dodecahedron_FCC",
+      "n_vertices": 14,
+      "n_interior": 23641,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.000970128687119116,
+      "min_vertex_rms": 4.416339250250977e-05,
+      "mean_vertex_rms": 0.0005247306896932175,
+      "std_vertex_rms": 0.0003087007166579664,
+      "mean_equatorial_rms": 0.059610008579920194,
+      "center_rms": 0.007772781073860215,
+      "concentration_ratio": 0.0163,
+      "uniformity": 0.4117,
+      "differentiation_ratio": 21.9668,
+      "vertex_type_summary": {
+        "3v_sharpened": {
+          "count": 8,
+          "mean_rms": 0.0006640609171229786,
+          "std_rms": 0.00016805710191345125,
+          "max_rms": 0.000970128687119116,
+          "min_rms": 0.0003983674355516276
+        },
+        "4v_standard": {
+          "count": 6,
+          "mean_rms": 0.0003389570531202027,
+          "std_rms": 0.000352568191041392,
+          "max_rms": 0.0009283723670554965,
+          "min_rms": 4.416339250250977e-05
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2977409652.6804,
+          "amplitude": 0.0022356
+        }
+      ],
+      "mode_count": 1,
+      "spectral_width": 0.0,
+      "peak_Q_factors": [
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33
+      ],
+      "phase_coherence": 0.997321,
+      "total_spectral_density": 9.4e-05,
+      "doublet_gap_normalized": null,
+      "doublet_ratio": null,
+      "total_energy_final": 3.3396525020261414e-13,
+      "elapsed_s": 76.6,
+      "per_vertex_rms": {
+        "v00": 0.00039837,
+        "v01": 0.00078195,
+        "v02": 0.00067589,
+        "v03": 0.00097013,
+        "v04": 0.00047272,
+        "v05": 0.00063655,
+        "v06": 0.00062106,
+        "v07": 0.00075582,
+        "v08": 0.00011872,
+        "v09": 0.0001004,
+        "v10": 4.416e-05,
+        "v11": 0.0001107,
+        "v12": 0.00092837,
+        "v13": 0.00073138
+      }
+    },
+    {
+      "geometry": "D1_24cell_Projection",
+      "group": "D_Fusion",
+      "benchmark": "REF_Sphere_Control",
+      "n_vertices": 14,
+      "n_interior": 19887,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.002493504266754783,
+      "min_vertex_rms": 3.66596607632343e-05,
+      "mean_vertex_rms": 0.0010828166882074519,
+      "std_vertex_rms": 0.0008097900030898965,
+      "mean_equatorial_rms": 0.05951482413806636,
+      "center_rms": 0.007697534300561757,
+      "concentration_ratio": 0.0419,
+      "uniformity": 0.2521,
+      "differentiation_ratio": 68.0177,
+      "vertex_type_summary": {
+        "24cell_proj": {
+          "count": 14,
+          "mean_rms": 0.0010828166882074519,
+          "std_rms": 0.0008097900030898965,
+          "max_rms": 0.002493504266754783,
+          "min_rms": 3.66596607632343e-05
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2981226844.5428,
+          "amplitude": 0.00221319
+        }
+      ],
+      "mode_count": 1,
+      "spectral_width": 0.0,
+      "peak_Q_factors": [
+        17.33,
+        17.33,
+        17.67,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33,
+        17.33
+      ],
+      "phase_coherence": 0.995382,
+      "total_spectral_density": 0.000122,
+      "doublet_gap_normalized": null,
+      "doublet_ratio": null,
+      "total_energy_final": 3.3395858235925335e-13,
+      "elapsed_s": 77.6,
+      "per_vertex_rms": {
+        "v00": 7.99e-05,
+        "v01": 9.125e-05,
+        "v02": 3.666e-05,
+        "v03": 9.932e-05,
+        "v04": 0.00067736,
+        "v05": 0.00053885,
+        "v06": 0.0015265,
+        "v07": 0.00134355,
+        "v08": 0.00140165,
+        "v09": 0.00113993,
+        "v10": 0.0024935,
+        "v11": 0.00180406,
+        "v12": 0.00230883,
+        "v13": 0.00161809
+      }
+    },
+    {
+      "geometry": "D2_Torus",
+      "group": "D_Fusion",
+      "benchmark": "REF_Sphere_Control",
+      "n_probes": 20,
+      "n_interior": 149990,
+      "grid_N": 96,
+      "steps": 5000,
+      "mean_probe_rms": 0.5766748008149603,
+      "max_probe_rms": 3.841560545294988,
+      "center_rms": 0.0003479883356596686,
+      "concentration_ratio": 11039.3371,
+      "uniformity": -1.3777,
+      "resonance_spectrum": [
+        {
+          "frequency": 2991042480.7604,
+          "amplitude": 1.08559629
+        },
+        {
+          "frequency": 3149183286.4889,
+          "amplitude": 5.315e-05
+        }
+      ],
+      "mode_count": 2,
+      "spectral_width": 158140805.7284,
+      "peak_Q_factors": [
+        17.33,
+        26.0,
+        25.0,
+        17.0,
+        26.5,
+        26.5,
+        17.33,
+        18.0,
+        18.0,
+        18.33
+      ],
+      "phase_coherence": 0.139406,
+      "total_spectral_density": 63.745446,
+      "doublet_gap_normalized": 0.105427,
+      "doublet_ratio": 4.9e-05,
+      "total_energy_final": 1.411209907611899e-12,
+      "elapsed_s": 77.8
+    },
+    {
+      "geometry": "D3_Rhombohedron_70deg",
+      "group": "D_Fusion",
+      "benchmark": "REF_Sphere_Control",
+      "n_vertices": 8,
+      "n_interior": 5649,
+      "grid_N": 96,
+      "steps": 5000,
+      "max_vertex_rms": 0.00674914039279481,
+      "min_vertex_rms": 0.00023487513946709047,
+      "mean_vertex_rms": 0.003083903700798885,
+      "std_vertex_rms": 0.002270813323525216,
+      "mean_equatorial_rms": 0.06043573820341325,
+      "center_rms": 0.009068053027971633,
+      "concentration_ratio": 0.1117,
+      "uniformity": 0.2637,
+      "differentiation_ratio": 28.735,
+      "vertex_type_summary": {
+        "rhombohedron_70": {
+          "count": 8,
+          "mean_rms": 0.003083903700798885,
+          "std_rms": 0.002270813323525216,
+          "max_rms": 0.00674914039279481,
+          "min_rms": 0.00023487513946709047
+        }
+      },
+      "resonance_spectrum": [
+        {
+          "frequency": 2971683864.8868,
+          "amplitude": 0.00252469
+        },
+        {
+          "frequency": 5897561427.4246,
+          "amplitude": 2.624e-05
+        }
+      ],
+      "mode_count": 2,
+      "spectral_width": 2925877562.5378,
+      "peak_Q_factors": [
+        17.0,
+        17.67,
+        25.5,
+        17.67,
+        17.33,
+        17.0,
+        34.33,
+        17.0,
+        17.33,
+        26.0
+      ],
+      "phase_coherence": 0.235647,
+      "total_spectral_density": 0.000301,
+      "doublet_gap_normalized": 1.950585,
+      "doublet_ratio": 0.010393,
+      "total_energy_final": 1.34696517828381e-10,
+      "elapsed_s": 77.2,
+      "per_vertex_rms": {
+        "v00": 0.00023488,
+        "v01": 0.00639428,
+        "v02": 0.00177138,
+        "v03": 0.00674914,
+        "v04": 0.00050166,
+        "v05": 0.00313404,
+        "v06": 0.00254905,
+        "v07": 0.00333681
+      }
+    }
+  ]
+}
